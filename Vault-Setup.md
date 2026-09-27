@@ -1,0 +1,213 @@
+The app reads the **frontmatter** (the YAML block between `---` lines at the top of a note) of every Markdown file in your vault. This page shows what a note needs so the app recognises it as a character, an item or a spell.
+
+> 💡 The easiest start: open the app, click **Start the adventure** on the start page and look at the sample vault. Every example below comes from it.
+
+## Folder structure
+
+**Folders don't matter.** The app scans the whole vault, and links resolve by name, just like in Obsidian. A layout that works well:
+
+```
+Kampagne/Gruppe/<Character>/
+    <Character>.md          ← character sheet
+    Inventar <Character>.md ← inventory & coins
+    Spell Sheet <Character>.md ← spells (casters only)
+Gegenstände/               ← items, weapons, armour, containers
+Klassen/                   ← class notes (TP/RP per level)
+Regeln/                    ← rules notes, shown as link previews
+```
+
+## Characters
+
+A note becomes a character through `type: character` plus a `name`. Everything else is optional; the sheet shows what is there.
+
+```yaml
+---
+type: character
+name: Borin Eisenfaust
+portrait: "[[Borin Eisenfaust Portrait.svg]]"
+class:
+  - name: Krieger
+    level: 4
+species: Bergzwerg
+background: Soldat
+alignment: Rechtschaffen Gut
+experience: 2900
+nimble_attributes: { st: 3, bw: 3, ko: 2, ge: 0, in: 1, vs: -1, pr: -1, en: 1 }
+nimble_skills: { athletics: 3, intimidation: 2, survival: 2, perception: 1, history: 1 }
+armor: "[[Schuppenpanzer]]"
+speed: 7,5 m
+hp: { current: 21, max: 36, temp: 4 }
+resilience: { current: 5, max: 16 }
+senses: { darkvision: 18 m }
+languages: [Gemeinsprache, Zwergisch]
+attacks:
+  - name: Langschwert
+    kind: melee          # melee | ranged | thrown
+    attack_bonus: 3
+    damage_dice: 1d8
+    damage_bonus: 3
+    damage_type: Hieb-/Stichschaden
+    range: 1,5 m
+    properties: [Finesse, Parade, Vielseitig]
+features:
+  - name: Zweiter Atem
+    source: Krieger 1
+    description: Einmal pro Rast … [[Resilienzpunkte]] zurückgewinnen.
+conditions:
+  exhaustion: 1
+---
+```
+
+Good to know:
+
+- **`name`** is what other notes link to (`Charakter: "[[Borin Eisenfaust]]"`). Case doesn't matter.
+- **`speed`** accepts metres (`7,5 m`), feet (`30 ft`) or squares (`5 Felder`).
+- **`armor`** links the worn armour. Its *Max BW* caps your evasion value.
+- **`[[Links]]` inside descriptions** become hover previews in the app.
+- The note body below the frontmatter is free. Write whatever you like for Obsidian; the app ignores it.
+
+## Inventory and coins
+
+Inventory and coins can live in a separate note that points back to the character with `Charakter:`. This keeps the character sheet short.
+
+```yaml
+---
+Charakter: "[[Borin Eisenfaust]]"
+endeavour_inventory:
+  containers:
+    - container: '[[Rucksack (Groß)]]'
+      items:
+        - '[[Langschwert]]'
+        - '[[Ration]]'
+        - '[[Ration]]'
+        - link: '[[Fackel]]'      # an item with charges / a partial stack
+          charges: 3
+        - name: Zwergischer Flachmann   # temporary item without its own note
+          plaetze: 1
+    - container: '[[Gürteltasche]]'
+      items:
+        - '[[Heiltrank]]'
+currency: { cp: 12, sp: 30, gp: 8 }
+---
+```
+
+- Every **container** is a link to a container note. Its `Plaetze` sets how many slots it has.
+- Items are listed once per piece. Two rations = two lines.
+- **Temporary items** (`name` + `plaetze`) are for gear the DM hasn't written up yet. You can also create them in the app.
+- You don't have to write this by hand: with **Edit mode** on, dragging, searching and adding items in the app updates this note for you.
+
+## Items
+
+Items are recognised by their **tag**. Their name is the file name.
+
+| Tag | For |
+| --- | --- |
+| `Gegenstand/Waffe` (and sub-tags) | weapons |
+| `Gegenstand/Rüstung`, `Gegenstand/Schild` | armour, shields |
+| `Gegenstand/Behälter` | backpacks, pouches |
+| `Gegenstand/Magischer_Gegenstand` | potions, magic items |
+| `Gegenstand/Ausrüstung`, `Werkzeug` | everything else |
+
+Example weapon:
+
+```yaml
+---
+tags:
+  - Gegenstand/Waffe/Nahkampfwaffe
+  - Gegenstand/Waffe/Schwert
+Reichweite: 1,5(1)
+Schaden: 1d8
+Schadensart: "[[Hiebschaden]]/[[Stichschaden]]"
+Eigenschaften: ["[[Finesse]]", "[[Parade]]", "[[Vielseitig]]"]
+Mindeststärke: 0
+Hände: 1
+Plaetze: 2
+Stapelgroesse: 1
+Kosten: 25 GM
+---
+```
+
+Example container:
+
+```yaml
+---
+tags:
+  - Gegenstand/Behälter
+Kosten: 5 SM
+Plaetze: 1            # capacity: how many slots fit inside
+MaxGroesse: Klein     # largest item size it accepts
+---
+```
+
+The fields that matter most for the inventory:
+
+- **`Plaetze`**: how many slots the item takes (for a container: how many it holds)
+- **`Stapelgroesse`**: how many pieces share one slot (e.g. 10 chalk sticks)
+- **`BW_cap`** (armour only): the *Max BW* limit for evasion
+
+## Spells
+
+Spells are notes with `type: spell`. A caster's spells are listed in a spell sheet (or directly on the character):
+
+```yaml
+---
+Charakter: "[[Elandra Windrider]]"
+spellcasting:
+  ability: int
+  mana: { current: 9, max: 12 }
+  max_tier: 2
+spells_known:
+  - "[[Flammenpfeil]]"
+  - "[[Brennende Hände]]"
+---
+```
+
+A single spell:
+
+```yaml
+---
+type: spell
+name: Flammenpfeil
+level: 0              # 0 = cantrip
+school: Feuer
+casting_time: 1 Aktion
+actions: 1
+range: 12 m (8 Felder)
+components: [V, S]
+duration: Sofort
+classes: [Arkanist]
+target_kind: single
+damage: 1d10
+damage_type: Feuerschaden
+---
+Ein Pfeil aus Glut zischt auf ein Ziel zu.
+```
+
+The note body becomes the spell's description in the app.
+
+## Classes
+
+A note named like the class (e.g. `Krieger.md`) can declare how many TP and RP a character gains per level. The app then calculates the maximums itself:
+
+```yaml
+---
+tags:
+  - Klasse
+TP_pro_Stufe: 7
+RP_pro_Stufe: 4
+---
+```
+
+Max TP = level × (TP per level + KO), max RP = level × (RP per level + EN / 2, rounded down). Without a class note, the app uses `hp.max` and `resilience.max` from the character sheet.
+
+## Checking your setup
+
+- The **Ruleset** badge in the header shows which format the app thinks your vault uses.
+- A link that can't be found is shown as *Unresolved*. Check the spelling against the target note's `name` or file name.
+- An empty character list means no note has `type: character`.
+
+The full technical schema (including the plain D&D 5e format) is in the [README](https://github.com/WalSplitter/dnd-companion-web#vault-formats).
+
+---
+
+Next: [[Endeavour Rules]] · Back to [[Home]]
