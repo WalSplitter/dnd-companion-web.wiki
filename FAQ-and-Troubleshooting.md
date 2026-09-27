@@ -1,0 +1,84 @@
+## Saving and editing
+
+### The app says "Read-only" and I can't change anything
+Your browser can't write files. Only **Chrome, Edge and Opera** support it (Chromium-based browsers). Firefox and Safari can show your vault, but not save changes. Open the app in Chrome or Edge instead.
+
+### I use Brave and editing doesn't work
+Brave is Chromium-based but switches the needed feature off. Open `brave://flags/#file-system-access-api`, set it to **Enabled** and restart Brave.
+
+### I clicked "Edit mode" and nothing is saved
+- Check the button: **🔓 Editing on** means saving is active. **🔒 Denied — retry** means the browser permission was refused; click it again and choose *Allow* / *Edit files*.
+- The browser forgets the permission when the tab is closed. After reopening, click **🔒 Edit mode** again.
+
+### A change didn't save / I see an error
+When saving fails, the change is **rolled back**, so nothing half-written ends up in your note. The error appears in the error log with:
+- **Retry**: try the same change again
+- **Details**: what exactly went wrong
+- **Copy error report**: for a bug report. ⚠️ It contains file paths and values from your vault.
+
+Common causes: the note is open with unsaved changes in another program, the file was moved or renamed, or its YAML is broken (see below).
+
+### Does the app mess up my notes?
+No. It changes **only the one value** you edited (e.g. `current: 21` → `current: 18`). Formatting, comments, key order and the note text stay untouched. The only exception is the inventory: there, the whole `endeavour_inventory` block is rewritten, but nothing outside it.
+
+If the app isn't sure where a value belongs, it refuses to save instead of guessing.
+
+### Can I have Obsidian open at the same time?
+Yes. Before every save the app reads the note fresh from disk, so edits you made in Obsidian to *other* fields are kept.
+
+But the app does **not** notice changes made in Obsidian on its own. After editing a note in Obsidian, **reload the page** (F5) to see them. In Chrome/Edge the vault reopens automatically.
+
+## Opening a vault
+
+### My recent vaults don't show up on the start page
+Recent vaults need Chrome or Edge. They also don't work in private/incognito windows or if you clear the site data.
+
+### Clicking a recent vault asks for permission again
+That's normal. For security, the browser asks again after a while. Click *Allow* and the vault opens.
+
+### Dragging a folder onto the page doesn't work
+Drag & drop only works in Chrome/Edge, and it needs a **folder**, not a single file. Use **Choose folder…** instead.
+
+### Loading takes long
+The app reads every Markdown file in the folder. If you picked a folder *above* your vault (e.g. your whole Documents folder), pick the vault folder itself.
+
+### Is my vault uploaded anywhere?
+No. The app is only *delivered* from GitHub Pages. Your notes are read directly from your disk in the browser and never leave your device. There is no server that could receive them.
+
+## Characters and content
+
+### The character list is empty
+No note in the vault has `type: character` in its frontmatter (and none matches the old legacy format). See [[Vault Setup#characters]].
+
+### My character is missing from the list
+- Is the YAML valid? A single wrong indentation or a missing `"` makes Obsidian (and the app) ignore the whole frontmatter. Check the note's *Properties* view in Obsidian: if it shows an error, the app can't read it either.
+- Is the note inside the folder you opened?
+
+### A character appears twice
+Probably an old legacy sheet and a new sheet for the same character. Move the old one out of the vault (see [[Migrating from the Legacy Format]]).
+
+### A link shows as "Unresolved"
+The app found no note with that name. Links match the target note's `name` field or its file name (case doesn't matter). Check the spelling, including `ä/ö/ü/ß` and extra spaces.
+
+### An item doesn't show up in the inventory search
+Items need a matching tag (`Gegenstand/Waffe`, `Gegenstand/Behälter`, …). See [[Vault Setup#items]].
+
+### An item doesn't fit into a container
+The app checks slot capacity (`Plaetze`) and maximum item size (`MaxGroesse`) of the container. Bulky items (e.g. a tent) don't fit into a small pouch or a full backpack.
+
+### TP / RP maximum looks wrong
+With a class note that has `TP_pro_Stufe` / `RP_pro_Stufe`, the app calculates the maximums itself and ignores `hp.max` / `resilience.max`. Check the class note, the level and the KO / EN values. See [[Endeavour Rules#tp-and-rp]].
+
+### AC, initiative or spell DC look wrong
+Known limitation: these don't use the real Nimble formulas yet. See [[Endeavour Rules#not-yet-implemented]].
+
+### The "Ruleset" badge shows the wrong ruleset
+The badge is only a best guess based on your notes. It doesn't change how the sheet works.
+
+## Still stuck?
+
+Open an [issue](https://github.com/WalSplitter/dnd-companion-web/issues) and describe what you did, what you expected and what happened. The **Copy error report** button in the error log helps, but check it for private notes first.
+
+---
+
+Back to [[Home]]
