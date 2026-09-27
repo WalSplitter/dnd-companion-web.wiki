@@ -1,0 +1,94 @@
+The app understands the **Endeavour** ruleset (built on *Nimble*). This page explains where each rule shows up on the sheet and what the app calculates for you. The rules themselves live in your vault under `Regeln/`. Hover any linked rule in the app to read it.
+
+A character counts as an Endeavour character as soon as its sheet has `nimble_attributes` or `resilience`.
+
+## Attributes and skills
+
+Eight attributes, each from **−5 to +5**. The value is used **directly** as the roll modifier:
+
+| Short | Attribute | Skills |
+| --- | --- | --- |
+| St | Stärke | Athletik |
+| Bw | Beweglichkeit | Akrobatik |
+| Ko | Konstitution | — |
+| Ge | Geschick | Fingerfertigkeit, Heimlichkeit |
+| In | Instinkt | Tierkunde, Motiv erkennen, Wahrnehmung, Überlebenskunst |
+| Vs | Verstand | Arkane Kunde, Geschichte, Nachforschungen, Naturkunde, Religion, Heilkunde |
+| Pr | Präsenz | Täuschen, Einschüchtern, Auftreten, Überzeugen |
+| En | Entschlossenheit | — |
+
+- **Skill roll:** d20 + attribute + skill value. Hover a skill to see the breakdown.
+- **Saving throws** exist for St, Bw, Ko, Vs, Pr and En. Ge and In have none.
+
+## TP and RP
+
+- **TP (Trefferpunkte)** and **RP (Resilienzpunkte)** are separate bars. Use the +/− buttons (Shift = ±5). Temporary HP are shown on top of TP.
+- Endeavour characters have **no hit dice**.
+- If there is a class note (e.g. `Klassen/Krieger.md`) with `TP_pro_Stufe` / `RP_pro_Stufe`, the app calculates the maximums:
+  - **Max TP** = level × (TP per level + KO)
+  - **Max RP** = level × (RP per level + EN ÷ 2, rounded down)
+- Without a class note, the maximums from the character sheet are used.
+- At **0 TP** the character is shown as *Fallen*.
+
+## Evasion (Ausweichwert)
+
+**Evasion = 10 + BW.** If the worn armour (`armor:` on the sheet) has a *Max BW*, BW is capped at that value. The tooltip shows the calculation and reminds you of **Dodge** (reaction, 1 AP: +2 against one attack).
+
+## Exhaustion (Erschöpfung)
+
+Each exhaustion level:
+
+- **−2 on every d20 roll** (attacks, checks, saves, initiative). The app subtracts it automatically when you roll and shows it in the result.
+- **−2 on your spell save DC**
+- **−1 square (1.5 m) movement**
+
+At the **6th level** the character dies (shown as *Dead*).
+
+## Rests
+
+The **Rest** button shows exactly what each rest restores *before* anything changes. All percentages round down.
+
+| Rest | Duration | RP | TP | Mana / slots | Exhaustion |
+| --- | --- | --- | --- | --- | --- |
+| **Catch your breath** (Verschnaufen) | 10 min, up to 2×/day | +50 % | — | — | — |
+| **Field rest** (Feldrast) | 8 h in camp, 1×/day | all | +25 % | +50 % | stays |
+| **Safe rest** (Sichere Rast) | 8 h at a safe place, 1×/day | all | +50 % | all | −1 level, temp TP end |
+
+Resting needs **Edit mode** on, because it writes to your notes.
+
+## Inventory: slots instead of weight
+
+- Every **container** has a number of slots (`Plaetze`). The big backpack (**Gepäck**) is shown as a grid, belt pouches as **Quick access** slots.
+- Every **item** costs one or more slots. Stackable items (`Stapelgroesse`) share a slot, e.g. 10 chalk sticks.
+- **Drag** items between containers. The app won't let you overfill a container or put in an item that is too big for it.
+- **Find item** searches every item in the vault and adds it to your inventory.
+- **Charges:** consumables show how many uses are left, with buttons to use up or restore one.
+- **Temporary items:** if something isn't in the vault yet, add it via *Not in the vault? Create a temporary item*. It only lives on your sheet until the DM creates a real item note.
+- **Coins:** GP, SP and CP, with an *Exchange* button to change between them.
+
+## Magic
+
+- Casters use **mana** instead of spell slots. A spell costs as much mana as its grade. Cantrips are free.
+- `max_tier` is the highest grade you can cast (or upcast to).
+- Spell cards show how the spell works: **you roll to hit** (against evasion), **the DM rolls a save** (against your spell DC), or **it hits automatically**. Damage dice are clickable.
+
+## Luck points
+
+Luck points are shown as pips. Click a pip to spend it or get it back.
+
+## Dice
+
+Click any value with a die to roll it.
+
+- d20 rolls: **Shift** = advantage, **Alt** = disadvantage
+- Damage: **Shift** = critical hit
+- A natural 20 is a critical hit, a natural 1 a miss.
+
+## Not yet implemented
+
+- **AC, initiative and spell DC** still come from D&D-style bridge values on the sheet (`abilities`, `proficiency_bonus`), not from the real Nimble formulas. If one of these numbers looks wrong, trust the rules, not the app.
+- Death saves are display-only.
+
+---
+
+Next: [[FAQ and Troubleshooting]] · Back to [[Home]]
