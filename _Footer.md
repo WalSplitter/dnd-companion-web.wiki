@@ -1,0 +1,1 @@
+🔒 Your vault never leaves your device: the app reads it locally in your browser. · **[Open the app](https://walsplitter.github.io/dnd-companion-web/)** · [Report a bug](https://github.com/WalSplitter/dnd-companion-web/issues) · [MIT License](https://github.com/WalSplitter/dnd-companion-web/blob/main/LICENSE)
