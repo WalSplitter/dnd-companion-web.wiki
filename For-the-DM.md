@@ -64,7 +64,7 @@ Kosten: 50 GM
 ---
 ```
 
-`BW_cap` only counts for the armour a character links with `armor: "[[…]]"` on their sheet.
+`RK` and `BW_cap` only count for the armour a character links with `armor: "[[…]]"` on their sheet. `RK` becomes the character's armour class (damage reduction).
 
 ### Containers
 
@@ -122,19 +122,40 @@ For damage that grows with character level, add `damage_scaling` (see `Flammenpf
 
 ## Classes
 
-A note named like the class, tagged `Klasse`, lets the app calculate TP and RP maximums:
+A note named like the class lets the app calculate TP and RP maximums, mark core attributes, roll class saves with advantage/disadvantage and show weapon/armour training:
 
 ```yaml
 ---
 tags:
-  - Klasse
-Primärattribute: [St, Ko]
-TP_pro_Stufe: 7
-RP_pro_Stufe: 4
+  - Regeln/Endeavour/Charakter/Klasse
+BasisTP: 2
+BasisRP: 0
+Kernattribute: ["[[Verstand]]", "[[Entschlossenheit]]"]
+Übung:
+  Waffen: ["[[Einfache Waffen]]"]
+  Rüstungen: [keine]
+Rettungswürfe:
+  Vorteil: ["[[Verstandsrettungswürfe|VS-Rettungswürfe]]"]
+  Nachteil: ["[[Stärkerettungswürfe|ST-Rettungswürfe]]"]
 ---
 ```
 
-Subclasses work the same way. Their values are added to the class values.
+Max TP = (level + 1) × (BasisTP + KO), max RP = (level + 1) × (BasisRP + EN / 2). Subclasses work the same way. Their values are added to the class values.
+
+## Features (Merkmale)
+
+A feature note is tagged `Merkmal` and says when it's used with `Einsatz`:
+
+```yaml
+---
+tags:
+  - Merkmal
+Einsatz: "[[Reaktion]]"   # "[[Aktion]]", "[[Reaktion]]" or Passiv
+Beschreibung: Short text shown in the app.
+---
+```
+
+Characters link it under `Merkmale:`. The app sorts it into **Actions**, **Reactions** or **Passive**. Without `Beschreibung`, the first paragraph of the note is shown.
 
 ## Rules notes
 
@@ -149,7 +170,8 @@ Every note can be linked: conditions, damage types, weapon properties, rules lik
 - [ ] Container has `Plaetze` and `MaxGroesse`
 - [ ] Armour has `BW_cap` if it limits evasion
 - [ ] Spell has `type: spell`, `name` and `level`
-- [ ] Class note has `TP_pro_Stufe` / `RP_pro_Stufe`
+- [ ] Class note has `BasisTP` / `BasisRP`
+- [ ] Feature note has the `Merkmal` tag and `Einsatz` (unless it's passive)
 - [ ] Open the app, search for the new item, check hover previews: no *Unresolved* links
 
 ---

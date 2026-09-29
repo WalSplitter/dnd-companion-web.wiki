@@ -24,15 +24,44 @@ Eight attributes, each from **−5 to +5**. The value is used **directly** as th
 
 - **TP (Trefferpunkte)** and **RP (Resilienzpunkte)** are separate bars. Use the +/− buttons (Shift = ±5). Temporary HP are shown on top of TP.
 - Endeavour characters have **no hit dice**.
-- If there is a class note (e.g. `Klassen/Krieger.md`) with `TP_pro_Stufe` / `RP_pro_Stufe`, the app calculates the maximums:
-  - **Max TP** = level × (TP per level + KO)
-  - **Max RP** = level × (RP per level + EN ÷ 2, rounded down)
+- If there is a class note (e.g. `Klassen/Arkanist/Arkanist.md`) with `BasisTP` / `BasisRP`, the app calculates the maximums. Level 1 counts twice:
+  - **Max TP** = (level + 1) × (BasisTP + KO)
+  - **Max RP** = (level + 1) × (BasisRP + EN ÷ 2, rounded down)
 - Without a class note, the maximums from the character sheet are used.
 - At **0 TP** the character is shown as *Fallen*.
 
 ## Evasion (Ausweichwert)
 
 **Evasion = 10 + BW.** If the worn armour (`armor:` on the sheet) has a *Max BW*, BW is capped at that value. The tooltip shows the calculation and reminds you of **Dodge** (reaction, 1 AP: +2 against one attack).
+
+## Armour class (Rüstungsklasse)
+
+**Armour class = `RK` of the worn armour** (`armor:` on the sheet), **0 without armour**. In Endeavour it doesn't decide whether an attack hits (that's evasion). It reduces the damage of every hit, down to 0 at most. Shields don't add to it permanently; they only count when you **block**. An `armor_class` typed onto the sheet is ignored.
+
+## Initiative
+
+At the start of combat you roll **twice**. The sheet has a button for each:
+
+- **Turn order** = d20 + IN. Decides when you act. On a tie, the higher agility roll goes first.
+- **Starting AP** = d20 + BW. Decides your action points in the first round: **1–9 = 1 AP, 10–19 = 2 AP, 20+ (or a natural 20) = 3 AP**. The roll result shows the AP directly.
+
+## Spell DC and spell attack
+
+Endeavour has **no proficiency bonus**. A `proficiency_bonus` on the sheet is ignored.
+
+- **Spell DC** = 8 + spellcasting attribute (e.g. VS), minus exhaustion
+- **Spell attack** = d20 + spellcasting attribute
+
+## Features (Merkmale)
+
+List a character's features as links under `Merkmale:` (or `features:`):
+
+```yaml
+Merkmale:
+  - "[[Dunkelsicht]]"
+```
+
+Each linked note (tagged `Merkmal`) sets when it's used with `Einsatz`: `"[[Aktion]]"`, `"[[Reaktion]]"` or `Passiv`. The sheet shows the features in their own section, split into **Actions**, **Reactions** and **Passive**. Notes without `Einsatz` count as passive. The description comes from the note's `Beschreibung` field, otherwise from the first paragraph of its text.
 
 ## Exhaustion (Erschöpfung)
 
@@ -83,11 +112,6 @@ Click any value with a die to roll it.
 - d20 rolls: **Shift** = advantage, **Alt** = disadvantage
 - Damage: **Shift** = critical hit
 - A natural 20 is a critical hit, a natural 1 a miss.
-
-## Not yet implemented
-
-- **AC, initiative and spell DC** still come from D&D-style bridge values on the sheet (`abilities`, `proficiency_bonus`), not from the real Nimble formulas. If one of these numbers looks wrong, trust the rules, not the app.
-- Death saves are display-only.
 
 ---
 

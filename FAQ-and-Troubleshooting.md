@@ -67,10 +67,13 @@ Items need a matching tag (`Gegenstand/Waffe`, `Gegenstand/Behälter`, …). See
 The app checks slot capacity (`Plaetze`) and maximum item size (`MaxGroesse`) of the container. Bulky items (e.g. a tent) don't fit into a small pouch or a full backpack.
 
 ### TP / RP maximum looks wrong
-With a class note that has `TP_pro_Stufe` / `RP_pro_Stufe`, the app calculates the maximums itself and ignores `hp.max` / `resilience.max`. Check the class note, the level and the KO / EN values. See [[Endeavour Rules#tp-and-rp]].
+With a class note that has `BasisTP` / `BasisRP`, the app calculates the maximums itself and ignores `hp.max` / `resilience.max`. Check the class note, the level and the KO / EN values. See [[Endeavour Rules#tp-and-rp]].
 
-### AC, initiative or spell DC look wrong
-Known limitation: these don't use the real Nimble formulas yet. See [[Endeavour Rules#not-yet-implemented]].
+### Armour class, initiative or spell DC look wrong
+Endeavour characters don't use `armor_class`, `abilities` or `proficiency_bonus` from the sheet. The armour class comes from the `RK` of the armour linked with `armor:` (0 without armour), initiative from IN and BW, and the spell DC from the spellcasting attribute without a proficiency bonus. Check those values. See [[Endeavour Rules#armour-class-rüstungsklasse]].
+
+### A feature is listed under the wrong heading
+Actions, reactions and passive features are sorted by the `Einsatz` field of the feature note. Without it, a feature counts as passive. See [[Endeavour Rules#features-merkmale]].
 
 ### The "Ruleset" badge shows the wrong ruleset
 The badge is only a best guess based on your notes. It doesn't change how the sheet works.

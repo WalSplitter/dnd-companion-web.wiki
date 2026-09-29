@@ -55,7 +55,7 @@ Create a new note (e.g. `Kampagne/Gruppe/<Name>/<Name>.md`) and use the characte
 | `Übung.Sprachen` | `languages` |
 | `Gesundheit.TP` / `TempTP` | `hp: { current, temp }` |
 | `InputData.ErschöpfungsPunkte` | `conditions: { exhaustion }` |
-| `Merkmale` / `Talente` | `features` (with `name`, `source`, `description`) |
+| `Merkmale` / `Talente` | `Merkmale` (links to `Merkmal` notes), or `features` (with `name`, `source`, `description`, `usage`) |
 
 ### 2. Set up the new values
 
@@ -65,7 +65,9 @@ These have **no** legacy equivalent and must be determined by the Endeavour rule
 - `nimble_skills`: skill values
 - `resilience: { current, max }`
 - `armor: "[[<armour note>]]"`
-- `hp.max` and `resilience.max`, unless the class note provides `TP_pro_Stufe` / `RP_pro_Stufe` (see [[Endeavour Rules#tp-and-rp]])
+- `hp.max` and `resilience.max`, unless the class note provides `BasisTP` / `BasisRP` (see [[Endeavour Rules#tp-and-rp]])
+
+`Attribute`, `Übungsbonus` and `Rüstungsklasse` from the old sheet are **not** carried over: armour class, initiative and spell DC are calculated from `nimble_attributes` and the linked armour (see [[Endeavour Rules]]).
 
 ### 3. Move the inventory
 

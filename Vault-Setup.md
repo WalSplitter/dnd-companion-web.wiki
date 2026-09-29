@@ -49,10 +49,13 @@ attacks:
     damage_type: Hieb-/Stichschaden
     range: 1,5 m
     properties: [Finesse, Parade, Vielseitig]
+Merkmale:
+  - "[[Dunkelsicht]]"   # link to a feature note (sorted by its Einsatz)
 features:
-  - name: Zweiter Atem
+  - name: Zweiter Atem   # or written out directly
     source: Krieger 1
     description: Einmal pro Rast … [[Resilienzpunkte]] zurückgewinnen.
+    usage: action        # action | reaction | passive (default)
 conditions:
   exhaustion: 1
 ---
@@ -62,7 +65,9 @@ Good to know:
 
 - **`name`** is what other notes link to (`Charakter: "[[Borin Eisenfaust]]"`). Case doesn't matter.
 - **`speed`** accepts metres (`7,5 m`), feet (`30 ft`) or squares (`5 Felder`).
-- **`armor`** links the worn armour. Its *Max BW* caps your evasion value.
+- **`armor`** links the worn armour. Its `RK` is your armour class, its *Max BW* caps your evasion value.
+- **`Merkmale`** / **`features`** are shown split into actions, reactions and passive (see [[Endeavour Rules#features-merkmale]]).
+- Endeavour sheets need **no** `abilities`, `proficiency_bonus` or `armor_class`: the app calculates everything from `nimble_attributes` and the linked notes.
 - **`[[Links]]` inside descriptions** become hover previews in the app.
 - The note body below the frontmatter is free. Write whatever you like for Obsidian; the app ignores it.
 
@@ -187,18 +192,19 @@ The note body becomes the spell's description in the app.
 
 ## Classes
 
-A note named like the class (e.g. `Krieger.md`) can declare how many TP and RP a character gains per level. The app then calculates the maximums itself:
+A note named like the class (e.g. `Arkanist.md`) can declare the base TP and RP a character gains per level. The app then calculates the maximums itself:
 
 ```yaml
 ---
 tags:
-  - Klasse
-TP_pro_Stufe: 7
-RP_pro_Stufe: 4
+  - Regeln/Endeavour/Charakter/Klasse
+BasisTP: 2
+BasisRP: 0
+Kernattribute: ["[[Verstand]]", "[[Entschlossenheit]]"]
 ---
 ```
 
-Max TP = level × (TP per level + KO), max RP = level × (RP per level + EN / 2, rounded down). Without a class note, the app uses `hp.max` and `resilience.max` from the character sheet.
+Max TP = (level + 1) × (BasisTP + KO), max RP = (level + 1) × (BasisRP + EN / 2, rounded down). Level 1 counts twice. Without a class note, the app uses `hp.max` and `resilience.max` from the character sheet.
 
 ## Checking your setup
 
