@@ -66,6 +66,40 @@ Kosten: 50 GM
 
 `RK` and `BW_cap` only count for the armour a character links with `armor: "[[…]]"` on their sheet. `RK` becomes the character's armour class (damage reduction).
 
+### Shields
+
+```yaml
+---
+tags:
+  - Gegenstand/Schild
+RK: 1
+Plaetze: 2
+Kosten: 10 SM
+---
+```
+
+A shield's `RK` never raises the armour class by itself. It's the bonus a player adds with **Block** (reaction), shown as a badge on the sheet.
+
+### Cloaks, gloves, boots, necklaces and rings
+
+Players can equip these into the body slots of their character screen. The app needs to know which slot an item goes into. Any one of these works:
+
+- a **`Trageplatz:`** field on any item: `Umhang` (or `Mantel`), `Handschuhe`, `Stiefel` (or `Schuhe`), `Halskette` (or `Amulett`), `Ring`
+- a tag **`Gegenstand/Kleidung/<Platz>`**, e.g. `Gegenstand/Kleidung/Stiefel`
+- for magic items, an **`Art:`** that names the slot, e.g. `Art: Ring` or `Art: Wundersamer Gegenstand (Amulett)`
+
+```yaml
+---
+tags:
+  - Gegenstand/Ausrüstung
+Trageplatz: Handschuhe
+Plaetze: 1
+Kosten: 1 GM
+---
+```
+
+Without any of these, the item can't be equipped. Worn accessories don't change any values on the sheet yet.
+
 ### Containers
 
 ```yaml
@@ -79,6 +113,8 @@ Kosten: 5 SM
 ```
 
 The app won't let players put more into a container than `Plaetze` allows, or an item larger than `MaxGroesse`.
+
+An item's size is its **slot count** (rule *Gegenstandsgrößen*): 1 = Klein, 2 = Mittel, 3 = Groß, 4 or more = Sehr groß. Backpacks allow `Groß` at most (rule *Gepäck*: size 3), so an item with `Plaetze: 4` fits into no backpack. If the rules list an item as *Groß* (e.g. the tent), its note needs `Plaetze: 3`.
 
 ### Charges and stacks
 

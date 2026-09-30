@@ -19,7 +19,7 @@ When saving fails, the change is **rolled back**, so nothing half-written ends u
 Common causes: the note is open with unsaved changes in another program, the file was moved or renamed, or its YAML is broken (see below).
 
 ### Does the app mess up my notes?
-No. It changes **only the one value** you edited (e.g. `current: 21` → `current: 18`). Formatting, comments, key order and the note text stay untouched. The only exception is the inventory: there, the whole `endeavour_inventory` block is rewritten, but nothing outside it.
+No. It changes **only the one value** you edited (e.g. `current: 21` → `current: 18`). Formatting, comments, key order and the note text stay untouched. The only exceptions are lists: the inventory (`endeavour_inventory` or `inventory`), the equipment keys (`armor`, `shield`, `cloak`, `gloves`, `boots`, `necklace`, `rings`) and the `attacks` list are each rewritten as a whole block, but nothing outside them.
 
 If the app isn't sure where a value belongs, it refuses to save instead of guessing.
 
@@ -64,7 +64,15 @@ The app found no note with that name. Links match the target note's `name` field
 Items need a matching tag (`Gegenstand/Waffe`, `Gegenstand/Behälter`, …). See [[Vault Setup#items]].
 
 ### An item doesn't fit into a container
-The app checks slot capacity (`Plaetze`) and maximum item size (`MaxGroesse`) of the container. Bulky items (e.g. a tent) don't fit into a small pouch or a full backpack.
+The app checks two things:
+
+- **Free slots:** there must be enough room left. They don't have to be next to each other, the app repacks the backpack if needed.
+- **Item size:** an item's size is its slot count, and a container caps the size of each single item (`MaxGroesse`). A backpack takes items up to 3 slots, a belt pouch only 1-slot items. An item with 4 slots fits into no backpack, however empty it is.
+
+The warning says which of the two it is. If an item is bigger than the rules say (e.g. a tent with `Plaetze: 4` although the rules list it as *Groß*), ask the DM to fix the item note (see [[For the DM#containers]]).
+
+### I can't equip an item
+Only armour, shields, weapons and wearables can be equipped. A cloak, gloves, boots, a necklace or a ring needs a `Trageplatz:` field (or a matching tag or magic `Art:`) so the app knows its slot (see [[For the DM#cloaks-gloves-boots-necklaces-and-rings]]). Equipping also needs **Edit mode** on, and swapping fails if the old item has no room in your inventory.
 
 ### TP / RP maximum looks wrong
 With a class note that has `BasisTP` / `BasisRP`, the app calculates the maximums itself and ignores `hp.max` / `resilience.max`. Check the class note, the level and the KO / EN values. See [[Endeavour Rules#tp-and-rp]].

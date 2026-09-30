@@ -89,11 +89,33 @@ Resting needs **Edit mode** on, because it writes to your notes.
 
 - Every **container** has a number of slots (`Plaetze`). The big backpack (**Gepäck**) is shown as a grid, belt pouches as **Quick access** slots.
 - Every **item** costs one or more slots. Stackable items (`Stapelgroesse`) share a slot, e.g. 10 chalk sticks.
+- **An item's size is its slot count:** 1 = small, 2 = medium, 3 = large, 4 or more = huge. A container caps the size of each *single* item: a backpack takes items up to large (3 slots), a belt pouch only small ones (1 slot). So a 4-slot item fits into no backpack, however much room is left. The app tells you why when it refuses.
 - **Drag** items between containers. The app won't let you overfill a container or put in an item that is too big for it.
+- Free slots don't have to be next to each other. If a big item only fits once the grid is rearranged, the app repacks the backpack's display for you. The order in your note stays the same.
 - **Find item** searches every item in the vault and adds it to your inventory.
 - **Charges:** consumables show how many uses are left, with buttons to use up or restore one.
 - **Temporary items:** if something isn't in the vault yet, add it via *Not in the vault? Create a temporary item*. It only lives on your sheet until the DM creates a real item note.
 - **Coins:** GP, SP and CP, with an *Exchange* button to change between them.
+
+## Equipment
+
+The **Equipment** panel at the top of the inventory tab shows your character like a game's character screen: a figure in the middle, slots on both sides, weapons below.
+
+| Left | Right |
+| --- | --- |
+| Cloak | Shield |
+| Armour | Necklace |
+| Gloves | Ring 1 |
+| Boots | Ring 2 |
+
+- **Equip** an item by dragging it from a container or the search onto the panel, by double-clicking it, or with its ↑ button. The *Equip* button in the detail view shows beforehand what changes (armour class, evasion, block, new attacks). The item goes to the slot its kind belongs in.
+- **Swap:** if the slot is taken, the old item goes back into your inventory. If there's no room for it, nothing changes. A ring takes the next free finger; drop it onto a ring slot to replace that ring.
+- **Take off** with the button on the slot, the *Take off* button in the detail view, or by dragging it onto a container.
+- Equipped gear **takes no slots** in your containers.
+- **What counts:** armour sets your armour class and Max BW; a red **!** on the armour slot means your ST is below its strength requirement. The shield's `RK` shows as a *Block* bonus. Weapons become attacks, as many as you like. Cloak, gloves, boots, necklace and rings don't change any values yet.
+- The figure lights up where you wear something, and hovering a slot highlights its body part.
+
+Equipping needs **Edit mode** on.
 
 ## Magic
 

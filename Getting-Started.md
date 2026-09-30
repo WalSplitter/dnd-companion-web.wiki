@@ -32,7 +32,7 @@ From now on, changes are written straight into your notes:
 
 - hit points / TP, RP, temporary HP
 - spell slots, luck points, exhaustion, conditions
-- coins and inventory
+- coins, inventory and equipment
 - rests (the **Rest** button shows exactly what each rest restores)
 
 Only the one value you changed is updated in the note. Formatting and comments stay as they are. If a save fails, the change is rolled back and shows up in the error log with a **Retry** button.
@@ -45,7 +45,7 @@ Only the one value you changed is updated in the note. Formatting and comments s
   - d20 rolls: **Shift** = advantage, **Alt** = disadvantage
   - damage rolls: **Shift** = critical hit
 - **Look things up:** hover or click an item, spell or feature to see its note, just like in Obsidian.
-- **Inventory:** drag items between containers, search the vault for gear, use up charges on consumables. More in [[Endeavour Rules]].
+- **Inventory:** drag items between containers, search the vault for gear, use up charges on consumables, and equip armour, weapons and accessories on the character screen. More in [[Endeavour Rules#equipment]].
 
 ## 6. Make it yours
 

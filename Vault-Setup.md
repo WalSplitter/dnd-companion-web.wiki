@@ -35,20 +35,26 @@ experience: 2900
 nimble_attributes: { st: 3, bw: 3, ko: 2, ge: 0, in: 1, vs: -1, pr: -1, en: 1 }
 nimble_skills: { athletics: 3, intimidation: 2, survival: 2, perception: 1, history: 1 }
 armor: "[[Schuppenpanzer]]"
+shield: "[[Holzschild]]"
+cloak: "[[Reiseumhang]]"
+gloves: "[[Lederhandschuhe]]"
+boots: "[[Reisestiefel]]"
+rings: ["[[Ring des Schutzes]]"]   # up to two; necklace: works the same as cloak
 speed: 7,5 m
 hp: { current: 21, max: 36, temp: 4 }
 resilience: { current: 5, max: 16 }
 senses: { darkvision: 18 m }
 languages: [Gemeinsprache, Zwergisch]
 attacks:
-  - name: Langschwert
+  - "[[Langschwert]]"    # a weapon note: damage, range and bonus come from it
+  - link: "[[Wurfmesser]]"   # a stackable weapon, with how many are left
+    charges: 4
+  - name: Improvisierte Waffe   # or written out, for an attack without a note
     kind: melee          # melee | ranged | thrown
     attack_bonus: 3
-    damage_dice: 1d8
+    damage_dice: 1d4
     damage_bonus: 3
-    damage_type: Hieb-/Stichschaden
-    range: 1,5 m
-    properties: [Finesse, Parade, Vielseitig]
+    damage_type: Wuchtschaden
 Merkmale:
   - "[[Dunkelsicht]]"   # link to a feature note (sorted by its Einsatz)
 features:
@@ -66,6 +72,10 @@ Good to know:
 - **`name`** is what other notes link to (`Charakter: "[[Borin Eisenfaust]]"`). Case doesn't matter.
 - **`speed`** accepts metres (`7,5 m`), feet (`30 ft`) or squares (`5 Felder`).
 - **`armor`** links the worn armour. Its `RK` is your armour class, its *Max BW* caps your evasion value.
+- **`shield`** links the carried shield. Its `RK` only counts when you *Block* (a reaction); the sheet shows it as a badge next to the armour class.
+- **`cloak`**, **`gloves`**, **`boots`**, **`necklace`** and **`rings`** (up to two) link worn accessories. The German keys `Umhang`, `Handschuhe`, `Stiefel`, `Halskette` / `Amulett` and `Ringe` work too.
+- **`attacks`** lists your weapons, best as links to weapon notes. The app calculates the attack bonus from your attributes.
+- Equipped items are **not** listed in the inventory as well. You don't have to write any of this by hand: equipping in the app moves items between the inventory and these keys (see [[Endeavour Rules#equipment]]).
 - **`Merkmale`** / **`features`** are shown split into actions, reactions and passive (see [[Endeavour Rules#features-merkmale]]).
 - Endeavour sheets need **no** `abilities`, `proficiency_bonus` or `armor_class`: the app calculates everything from `nimble_attributes` and the linked notes.
 - **`[[Links]]` inside descriptions** become hover previews in the app.
@@ -149,6 +159,7 @@ The fields that matter most for the inventory:
 - **`Plaetze`**: how many slots the item takes (for a container: how many it holds)
 - **`Stapelgroesse`**: how many pieces share one slot (e.g. 10 chalk sticks)
 - **`BW_cap`** (armour only): the *Max BW* limit for evasion
+- **`Trageplatz`**: which body slot a wearable goes into (`Umhang`, `Handschuhe`, `Stiefel`, `Halskette`, `Ring`), see [[For the DM#cloaks-gloves-boots-necklaces-and-rings]]
 
 ## Spells
 

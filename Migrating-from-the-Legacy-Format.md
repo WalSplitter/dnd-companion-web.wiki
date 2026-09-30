@@ -64,7 +64,8 @@ These have **no** legacy equivalent and must be determined by the Endeavour rule
 - `nimble_attributes`: the eight attributes St, Bw, Ko, Ge, In, Vs, Pr, En (−5…+5)
 - `nimble_skills`: skill values
 - `resilience: { current, max }`
-- `armor: "[[<armour note>]]"`
+- `armor: "[[<armour note>]]"`, and `shield: "[[<shield note>]]"` if the character carries one
+- `attacks: ["[[<weapon note>]]", …]`: links to the weapon notes (the app calculates the attack bonus)
 - `hp.max` and `resilience.max`, unless the class note provides `BasisTP` / `BasisRP` (see [[Endeavour Rules#tp-and-rp]])
 
 `Attribute`, `Übungsbonus` and `Rüstungsklasse` from the old sheet are **not** carried over: armour class, initiative and spell DC are calculated from `nimble_attributes` and the linked armour (see [[Endeavour Rules]]).
@@ -76,6 +77,7 @@ Create `Inventar <Name>.md` with `Charakter: "[[<Name>]]"` and an `endeavour_inv
 - The old tables *Am Körper* / *Rucksack* become containers with items.
 - `Geld.GM` / `SM` / `KM` becomes `currency: { gp, sp, cp }`.
 - Items need an Endeavour item note (tag `Gegenstand/…`). Anything that doesn't have one yet can be added as a temporary item for now (`name` + `plaetze`).
+- Worn armour, the shield and wielded weapons go on the sheet (`armor`, `shield`, `attacks`), **not** into a container. Equipped gear takes no slots.
 
 Tip: create an **empty** inventory note, open the character in the app with **Edit mode** on and add the items via the search. The app writes the YAML for you.
 
