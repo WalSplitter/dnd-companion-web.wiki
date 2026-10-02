@@ -80,11 +80,11 @@ Kosten: 10 SM
 
 A shield's `RK` never raises the armour class by itself. It's the bonus a player adds with **Block** (reaction), shown as a badge on the sheet.
 
-### Cloaks, gloves, boots, necklaces and rings
+### Helmets, cloaks, gloves, belts, boots, necklaces and rings
 
 Players can equip these into the body slots of their character screen. The app needs to know which slot an item goes into. Any one of these works:
 
-- a **`Trageplatz:`** field on any item: `Umhang` (or `Mantel`), `Handschuhe`, `Stiefel` (or `Schuhe`), `Halskette` (or `Amulett`), `Ring`
+- a **`Trageplatz:`** field on any item: `Kopf` (or `Helm`, `Hut`, `Kapuze`, `Krone`, `Stirnreif`), `Umhang` (or `Mantel`), `Handschuhe` (or `Armschienen`), `Gürtel`, `Stiefel` (or `Schuhe`), `Halskette` (or `Amulett`), `Ring`, `Kleidung` (worn on the body instead of armour)
 - a tag **`Gegenstand/Kleidung/<Platz>`**, e.g. `Gegenstand/Kleidung/Stiefel`
 - for magic items, an **`Art:`** that names the slot, e.g. `Art: Ring` or `Art: Wundersamer Gegenstand (Amulett)`
 
@@ -99,6 +99,10 @@ Kosten: 1 GM
 ```
 
 Without any of these, the item can't be equipped. Worn accessories don't change any values on the sheet yet.
+
+Armour works the same way: a helmet written as armour (`Gegenstand/Rüstung` with `Trageplatz: Kopf`) goes into the head slot instead of the body slot.
+
+The figure on the character screen shows what is worn: the body armour by its `Klasse` (`Leicht`, `Mittel`, `Schwer`, or clothing), the weapon by its tag `Gegenstand/Waffe/<Form>` or its name (sword, dagger, axe, mace, staff, polearm, bow, crossbow).
 
 ### Containers
 

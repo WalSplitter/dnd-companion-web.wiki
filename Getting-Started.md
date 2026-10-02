@@ -20,6 +20,10 @@ On the start page, click **Choose folder…** and select the **root folder of yo
 
 The **Characters** list shows every character found in the vault. Click one to open the sheet.
 
+The view switch above the list offers **Cards**, a **Compact list** and the **Party lineup** (front line, middle, back line). **Auto** shows cards for small parties and switches to the list from five characters. Your choice is remembered on this device. The **Compare** tab puts everyone's values side by side, as a chart and as a table.
+
+On the sheet, the **Biography** tab shows portrait, profile, appearance, backstory and personality, if your note has them.
+
 The breadcrumb bar at the top leads back to the character list and the start page. On a sheet it also lets you switch between characters.
 
 If the list is empty, the vault has no notes the app recognises as characters. See [[Vault Setup]].

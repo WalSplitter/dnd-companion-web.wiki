@@ -16,6 +16,8 @@ Klassen/                   ← class notes (TP/RP per level)
 Regeln/                    ← rules notes, shown as link previews
 ```
 
+**Templates are skipped.** Notes in a folder with `Vorlage` in its path (e.g. `Kampagne/Gruppe/_Vorlage Charakter/`) are treated as blank templates. They never show up as characters or spells, even with `type: character`, so you can keep a commented example sheet right next to the real ones.
+
 ## Characters
 
 A note becomes a character through `type: character` plus a `name`. Everything else is optional; the sheet shows what is there.
@@ -32,11 +34,25 @@ species: Bergzwerg
 background: Soldat
 alignment: Rechtschaffen Gut
 experience: 2900
+backstory: |   # or write it in the note body
+  Borin diente zwanzig Jahre in der Wache von Hammerfels, …
+personality:
+  - Redet wenig, aber wenn, dann zählt jedes Wort.
+ideals: Niemand wird zurückgelassen.
+bonds: Der Schuppenpanzer seines Hauptmanns.
+flaws: Traut keiner Magie, die er nicht anfassen kann.
+appearance:   # or a single text
+  age: 112
+  height: 1,35 m
+  eyes: Grau wie Granit
+formation: front   # optional: front | middle | back (vorne | mitte | hinten)
 nimble_attributes: { st: 3, bw: 3, ko: 2, ge: 0, in: 1, vs: -1, pr: -1, en: 1 }
 nimble_skills: { athletics: 3, intimidation: 2, survival: 2, perception: 1, history: 1 }
 armor: "[[Schuppenpanzer]]"
 shield: "[[Holzschild]]"
+head: "[[Lederkappe]]"
 cloak: "[[Reiseumhang]]"
+belt: "[[Ledergürtel]]"
 gloves: "[[Lederhandschuhe]]"
 boots: "[[Reisestiefel]]"
 rings: ["[[Ring des Schutzes]]"]   # up to two; necklace: works the same as cloak
@@ -73,13 +89,15 @@ Good to know:
 - **`speed`** accepts metres (`7,5 m`), feet (`30 ft`) or squares (`5 Felder`).
 - **`armor`** links the worn armour. Its `RK` is your armour class, its *Max BW* caps your evasion value.
 - **`shield`** links the carried shield. Its `RK` only counts when you *Block* (a reaction); the sheet shows it as a badge next to the armour class.
-- **`cloak`**, **`gloves`**, **`boots`**, **`necklace`** and **`rings`** (up to two) link worn accessories. The German keys `Umhang`, `Handschuhe`, `Stiefel`, `Halskette` / `Amulett` and `Ringe` work too.
+- **`head`**, **`cloak`**, **`gloves`**, **`belt`**, **`boots`**, **`necklace`** and **`rings`** (up to two) link worn accessories. The German keys `Kopf` / `Helm`, `Umhang` / `Mantel`, `Handschuhe`, `Gürtel`, `Stiefel`, `Halskette` / `Amulett` and `Ringe` work too.
 - **`attacks`** lists your weapons, best as links to weapon notes. The app calculates the attack bonus from your attributes.
 - Equipped items are **not** listed in the inventory as well. You don't have to write any of this by hand: equipping in the app moves items between the inventory and these keys (see [[Endeavour Rules#equipment]]).
 - **`Merkmale`** / **`features`** are shown split into actions, reactions and passive (see [[Endeavour Rules#features-merkmale]]).
 - Endeavour sheets need **no** `abilities`, `proficiency_bonus` or `armor_class`: the app calculates everything from `nimble_attributes` and the linked notes.
+- **`backstory`**, **`personality`**, **`ideals`**, **`bonds`**, **`flaws`** and **`appearance`** fill the **Biography** tab. All are optional; the tab only appears when there is something to show. `appearance` is either a text or a list of fields (`gender`, `age`, `size`, `height`, `weight`, `eyes`, `hair`, `skin`; any other key is shown as written). The German blocks of the old sheet, `Persönlichkeit` (`Persönlichkeitsmerkmale`, `Ideale`, `Bindungen`, `Makel`) and `Aussehen` (`Geschlecht`, `Alter`, `Größe`, `Augenfarbe`, …), work too.
+- **`formation`** sets where the character stands in the party lineup on the character list. Without it, the main class decides: melee classes in front, skirmishers and support casters in the middle, full casters at the back.
 - **`[[Links]]` inside descriptions** become hover previews in the app.
-- The note body below the frontmatter is free. Write whatever you like for Obsidian; the app ignores it.
+- The note body below the frontmatter is shown as the backstory on the **Biography** tab, unless the note sets `backstory:`, which then takes its place.
 
 ## Inventory and coins
 
@@ -159,7 +177,7 @@ The fields that matter most for the inventory:
 - **`Plaetze`**: how many slots the item takes (for a container: how many it holds)
 - **`Stapelgroesse`**: how many pieces share one slot (e.g. 10 chalk sticks)
 - **`BW_cap`** (armour only): the *Max BW* limit for evasion
-- **`Trageplatz`**: which body slot a wearable goes into (`Umhang`, `Handschuhe`, `Stiefel`, `Halskette`, `Ring`), see [[For the DM#cloaks-gloves-boots-necklaces-and-rings]]
+- **`Trageplatz`**: which body slot a wearable goes into (`Kopf`, `Umhang`, `Handschuhe`, `Gürtel`, `Stiefel`, `Halskette`, `Ring`, `Kleidung`), see [[For the DM#helmets-cloaks-gloves-belts-boots-necklaces-and-rings]]
 
 ## Spells
 
