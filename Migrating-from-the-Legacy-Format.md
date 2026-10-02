@@ -1,4 +1,4 @@
-Older character sheets from the German *Character Sheet Vorlage* (no `type:` field, nested `Attribute` / `Rettungswürfe` / `Fertigkeiten` / `Hintergrund` blocks) **still work**. The app recognises them automatically and shows them as a character. You only need to migrate if you want the full Endeavour features.
+Older character sheets from the German character sheet template (*Character Sheet Vorlage*: no `type:` field, nested `Attribute` / `Rettungswürfe` / `Fertigkeiten` / `Hintergrund` blocks, i.e. attributes, saving throws, skills, background) **still work**. The app recognises them automatically and shows them as a character. You only need to migrate if you want the full Endeavour features.
 
 ## Do I need to migrate?
 
@@ -24,8 +24,8 @@ A note counts as a legacy character when it has **all four** of these blocks: `A
 | `Hintergrund.Bild` | portrait | |
 | `Stufe` | level | proficiency bonus is derived from it |
 | `Attribute.Stärke` … `Charisma` | ability scores | D&D scale (3–20) |
-| `Rettungswürfe.<Attribut>` | saving throw proficiency | value > 0 = proficient |
-| `Fertigkeiten.<Fertigkeit>` | skills | 1 = proficient, 2 = expertise |
+| `Rettungswürfe.<attribute>` | saving throw proficiency | value > 0 = proficient |
+| `Fertigkeiten.<skill>` | skills | 1 = proficient, 2 = expertise |
 | `Gesundheit.TP` / `MaxTP` / `TempTP` | hit points | |
 | `Gesundheit.TW` | remaining hit dice | die size comes from the class note's `Trefferwürfel` (default d8) |
 | `Bewegung` | speed | in squares |
@@ -35,8 +35,8 @@ A note counts as a legacy character when it has **all four** of these blocks: `A
 | `InputData.ErschöpfungsPunkte` | exhaustion | |
 | `InputData.GlücksPunkt1` … `5` | luck points | |
 | `Zauber` / `Zauberplätze` | spells, spell slots | on the character or on a spell sheet with `Charakter:` |
-| `Inventar <Name>.md` → tables *Am Körper* / *Rucksack* | inventory | |
-| `Inventar <Name>.md` → `Geld.GM` / `SM` / `KM` | coins | |
+| `Inventar <Name>.md` → tables *Am Körper* (worn) / *Rucksack* (backpack) | inventory | |
+| `Inventar <Name>.md` → `Geld.GM` / `SM` / `KM` | coins | gold, silver, copper |
 
 ## Migrating to the Endeavour format
 
@@ -68,15 +68,15 @@ These have **no** legacy equivalent and must be determined by the Endeavour rule
 - `attacks: ["[[<weapon note>]]", …]`: links to the weapon notes (the app calculates the attack bonus)
 - `hp.max` and `resilience.max`, unless the class note provides `BasisTP` / `BasisRP` (see [[Endeavour Rules#tp-and-rp]])
 
-`Attribute`, `Übungsbonus` and `Rüstungsklasse` from the old sheet are **not** carried over: armour class, initiative and spell DC are calculated from `nimble_attributes` and the linked armour (see [[Endeavour Rules]]).
+`Attribute` (ability scores), `Übungsbonus` (proficiency bonus) and `Rüstungsklasse` (armour class) from the old sheet are **not** carried over: armour class, initiative and spell DC are calculated from `nimble_attributes` and the linked armour (see [[Endeavour Rules]]).
 
 ### 3. Move the inventory
 
 Create `Inventar <Name>.md` with `Charakter: "[[<Name>]]"` and an `endeavour_inventory` block (see [[Vault Setup#inventory-and-coins]]).
 
-- The old tables *Am Körper* / *Rucksack* become containers with items.
+- The old tables *Am Körper* (worn) / *Rucksack* (backpack) become containers with items.
 - `Geld.GM` / `SM` / `KM` becomes `currency: { gp, sp, cp }`.
-- Items need an Endeavour item note (tag `Gegenstand/…`). Anything that doesn't have one yet can be added as a temporary item for now (`name` + `plaetze`).
+- Items need an Endeavour item note (tag `Gegenstand/…`, item). Anything that doesn't have one yet can be added as a temporary item for now (`name` + `plaetze`).
 - Worn armour, the shield and wielded weapons go on the sheet (`armor`, `shield`, `attacks`), **not** into a container. Equipped gear takes no slots.
 
 Tip: create an **empty** inventory note, open the character in the app with **Edit mode** on and add the items via the search. The app writes the YAML for you.

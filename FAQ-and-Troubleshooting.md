@@ -55,7 +55,7 @@ No note in the vault has `type: character` in its frontmatter (and none matches 
 - Is the note inside the folder you opened?
 
 ### My template sheet doesn't show up as a character
-That's on purpose. Notes in a folder with `Vorlage` in its path (e.g. `_Vorlage Charakter/`) are blank templates and are skipped. Copy the sheet into its own folder outside it to turn it into a character.
+That's on purpose. Notes in a folder with `Vorlage` (German for template) in its path (e.g. `_Vorlage Charakter/`) are blank templates and are skipped. Copy the sheet into its own folder outside it to turn it into a character.
 
 ### A character stands in the wrong line of the party lineup
 The lineup places characters by their main class. Set `formation: front`, `middle` or `back` (or `vorne`, `mitte`, `hinten`) on the character to override it. See [[Vault Setup#characters]].
@@ -76,9 +76,9 @@ Items need a matching tag (`Gegenstand/Waffe`, `Gegenstand/Behälter`, …). See
 The app checks two things:
 
 - **Free slots:** there must be enough room left. They don't have to be next to each other, the app repacks the backpack if needed.
-- **Item size:** an item's size is its slot count, and a container caps the size of each single item (`MaxGroesse`). A backpack takes items up to 3 slots, a belt pouch only 1-slot items. An item with 4 slots fits into no backpack, however empty it is.
+- **Item size:** an item's size is its slot count, and a container caps the size of each single item (`MaxGroesse`, maximum size). A backpack takes items up to 3 slots, a belt pouch only 1-slot items. An item with 4 slots fits into no backpack, however empty it is.
 
-The warning says which of the two it is. If an item is bigger than the rules say (e.g. a tent with `Plaetze: 4` although the rules list it as *Groß*), ask the DM to fix the item note (see [[For the DM#containers]]).
+The warning says which of the two it is. If an item is bigger than the rules say (e.g. a tent with `Plaetze: 4` although the rules list it as large, `Groß`), ask the DM to fix the item note (see [[For the DM#containers]]).
 
 ### I can't equip an item
 Only armour, shields, weapons and wearables can be equipped. A helmet, cloak, gloves, belt, boots, a necklace or a ring needs a `Trageplatz:` field (or a matching tag or magic `Art:`) so the app knows its slot (see [[For the DM#helmets-cloaks-gloves-belts-boots-necklaces-and-rings]]). Equipping also needs **Edit mode** on, and swapping fails if the old item has no room in your inventory.
@@ -87,10 +87,10 @@ Only armour, shields, weapons and wearables can be equipped. A helmet, cloak, gl
 With a class note that has `BasisTP` / `BasisRP`, the app calculates the maximums itself and ignores `hp.max` / `resilience.max`. Check the class note, the level and the KO / EN values. See [[Endeavour Rules#tp-and-rp]].
 
 ### Armour class, initiative or spell DC look wrong
-Endeavour characters don't use `armor_class`, `abilities` or `proficiency_bonus` from the sheet. The armour class comes from the `RK` of the armour linked with `armor:` (0 without armour), initiative from IN and BW, and the spell DC from the spellcasting attribute without a proficiency bonus. Check those values. See [[Endeavour Rules#armour-class-rüstungsklasse]].
+Endeavour characters don't use `armor_class`, `abilities` or `proficiency_bonus` from the sheet. The armour class comes from the `RK` of the armour linked with `armor:` (0 without armour), initiative from IN and BW, and the spell DC from the spellcasting attribute without a proficiency bonus. Check those values. See [[Endeavour Rules#armour-class]].
 
 ### A feature is listed under the wrong heading
-Actions, reactions and passive features are sorted by the `Einsatz` field of the feature note. Without it, a feature counts as passive. See [[Endeavour Rules#features-merkmale]].
+Actions, reactions and passive features are sorted by the `Einsatz` (usage) field of the feature note. Without it, a feature counts as passive. See [[Endeavour Rules#features]].
 
 ### The "Ruleset" badge shows the wrong ruleset
 The badge is only a best guess based on your notes. It doesn't change how the sheet works.

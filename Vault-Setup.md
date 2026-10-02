@@ -1,13 +1,13 @@
 The app reads the **frontmatter** (the YAML block between `---` lines at the top of a note) of every Markdown file in your vault. This page shows what a note needs so the app recognises it as a character, an item or a spell.
 
-> 💡 The easiest start: open the app, click **Start the adventure** on the start page and look at the sample vault. Every example below comes from it.
+> 💡 The easiest start: open the app, click **Start the adventure** on the start page and look at the sample vault. The examples below are based on it.
 
 ## Folder structure
 
 **Folders don't matter.** The app scans the whole vault, and links resolve by name, just like in Obsidian. A layout that works well:
 
 ```
-Kampagne/Gruppe/<Character>/
+Kampagne/Gruppe/<Character>/   ← campaign / party
     <Character>.md          ← character sheet
     Inventar <Character>.md ← inventory & coins
     Spell Sheet <Character>.md ← spells (casters only)
@@ -16,7 +16,7 @@ Klassen/                   ← class notes (TP/RP per level)
 Regeln/                    ← rules notes, shown as link previews
 ```
 
-**Templates are skipped.** Notes in a folder with `Vorlage` in its path (e.g. `Kampagne/Gruppe/_Vorlage Charakter/`) are treated as blank templates. They never show up as characters or spells, even with `type: character`, so you can keep a commented example sheet right next to the real ones.
+**Templates are skipped.** Notes in a folder with `Vorlage` (German for template) in its path (e.g. `Kampagne/Gruppe/_Vorlage Charakter/`) are treated as blank templates. They never show up as characters or spells, even with `type: character`, so you can keep a commented example sheet right next to the real ones.
 
 ## Characters
 
@@ -28,23 +28,23 @@ type: character
 name: Borin Eisenfaust
 portrait: "[[Borin Eisenfaust Portrait.svg]]"
 class:
-  - name: Krieger
+  - name: Krieger   # the class note's name (warrior)
     level: 4
-species: Bergzwerg
-background: Soldat
-alignment: Rechtschaffen Gut
+species: Mountain dwarf
+background: Soldier
+alignment: Lawful good
 experience: 2900
 backstory: |   # or write it in the note body
-  Borin diente zwanzig Jahre in der Wache von Hammerfels, …
+  Borin served twenty years in the guard of Hammerfels, …
 personality:
-  - Redet wenig, aber wenn, dann zählt jedes Wort.
-ideals: Niemand wird zurückgelassen.
-bonds: Der Schuppenpanzer seines Hauptmanns.
-flaws: Traut keiner Magie, die er nicht anfassen kann.
+  - Says little, but when he does, every word counts.
+ideals: No one gets left behind.
+bonds: His captain's scale mail.
+flaws: Doesn't trust any magic he can't touch.
 appearance:   # or a single text
   age: 112
   height: 1,35 m
-  eyes: Grau wie Granit
+  eyes: Grey as granite
 formation: front   # optional: front | middle | back (vorne | mitte | hinten)
 nimble_attributes: { st: 3, bw: 3, ko: 2, ge: 0, in: 1, vs: -1, pr: -1, en: 1 }
 nimble_skills: { athletics: 3, intimidation: 2, survival: 2, perception: 1, history: 1 }
@@ -60,23 +60,23 @@ speed: 7,5 m
 hp: { current: 21, max: 36, temp: 4 }
 resilience: { current: 5, max: 16 }
 senses: { darkvision: 18 m }
-languages: [Gemeinsprache, Zwergisch]
+languages: [Common, Dwarvish]
 attacks:
   - "[[Langschwert]]"    # a weapon note: damage, range and bonus come from it
   - link: "[[Wurfmesser]]"   # a stackable weapon, with how many are left
     charges: 4
-  - name: Improvisierte Waffe   # or written out, for an attack without a note
+  - name: Improvised weapon   # or written out, for an attack without a note
     kind: melee          # melee | ranged | thrown
     attack_bonus: 3
     damage_dice: 1d4
     damage_bonus: 3
-    damage_type: Wuchtschaden
+    damage_type: Bludgeoning
 Merkmale:
   - "[[Dunkelsicht]]"   # link to a feature note (sorted by its Einsatz)
 features:
-  - name: Zweiter Atem   # or written out directly
+  - name: Second Wind   # or written out directly
     source: Krieger 1
-    description: Einmal pro Rast … [[Resilienzpunkte]] zurückgewinnen.
+    description: Once per rest, regain … [[Resilienzpunkte]].
     usage: action        # action | reaction | passive (default)
 conditions:
   exhaustion: 1
@@ -86,22 +86,22 @@ conditions:
 Good to know:
 
 - **`name`** is what other notes link to (`Charakter: "[[Borin Eisenfaust]]"`). Case doesn't matter.
-- **`speed`** accepts metres (`7,5 m`), feet (`30 ft`) or squares (`5 Felder`).
-- **`armor`** links the worn armour. Its `RK` is your armour class, its *Max BW* caps your evasion value.
+- **`speed`** accepts metres (`7,5 m`), feet (`30 ft`) or squares (`5 Felder`, German for squares).
+- **`armor`** links the worn armour. Its `RK` is your armour class, its *Max BW* (agility cap) caps your evasion value.
 - **`shield`** links the carried shield. Its `RK` only counts when you *Block* (a reaction); the sheet shows it as a badge next to the armour class.
 - **`head`**, **`cloak`**, **`gloves`**, **`belt`**, **`boots`**, **`necklace`** and **`rings`** (up to two) link worn accessories. The German keys `Kopf` / `Helm`, `Umhang` / `Mantel`, `Handschuhe`, `Gürtel`, `Stiefel`, `Halskette` / `Amulett` and `Ringe` work too.
 - **`attacks`** lists your weapons, best as links to weapon notes. The app calculates the attack bonus from your attributes.
 - Equipped items are **not** listed in the inventory as well. You don't have to write any of this by hand: equipping in the app moves items between the inventory and these keys (see [[Endeavour Rules#equipment]]).
-- **`Merkmale`** / **`features`** are shown split into actions, reactions and passive (see [[Endeavour Rules#features-merkmale]]).
+- **`Merkmale`** (German for features) / **`features`** are shown split into actions, reactions and passive (see [[Endeavour Rules#features]]).
 - Endeavour sheets need **no** `abilities`, `proficiency_bonus` or `armor_class`: the app calculates everything from `nimble_attributes` and the linked notes.
-- **`backstory`**, **`personality`**, **`ideals`**, **`bonds`**, **`flaws`** and **`appearance`** fill the **Biography** tab. All are optional; the tab only appears when there is something to show. `appearance` is either a text or a list of fields (`gender`, `age`, `size`, `height`, `weight`, `eyes`, `hair`, `skin`; any other key is shown as written). The German blocks of the old sheet, `Persönlichkeit` (`Persönlichkeitsmerkmale`, `Ideale`, `Bindungen`, `Makel`) and `Aussehen` (`Geschlecht`, `Alter`, `Größe`, `Augenfarbe`, …), work too.
+- **`backstory`**, **`personality`**, **`ideals`**, **`bonds`**, **`flaws`** and **`appearance`** fill the **Biography** tab. All are optional; the tab only appears when there is something to show. `appearance` is either a text or a list of fields (`gender`, `age`, `size`, `height`, `weight`, `eyes`, `hair`, `skin`; any other key is shown as written). The German blocks of the old sheet work too: `Persönlichkeit` (personality, with `Persönlichkeitsmerkmale` traits, `Ideale` ideals, `Bindungen` bonds, `Makel` flaws) and `Aussehen` (appearance, with `Geschlecht` gender, `Alter` age, `Größe` height, `Augenfarbe` eye colour, …).
 - **`formation`** sets where the character stands in the party lineup on the character list. Without it, the main class decides: melee classes in front, skirmishers and support casters in the middle, full casters at the back.
 - **`[[Links]]` inside descriptions** become hover previews in the app.
 - The note body below the frontmatter is shown as the backstory on the **Biography** tab, unless the note sets `backstory:`, which then takes its place.
 
 ## Inventory and coins
 
-Inventory and coins can live in a separate note that points back to the character with `Charakter:`. This keeps the character sheet short.
+Inventory and coins can live in a separate note that points back to the character with `Charakter:` (character). This keeps the character sheet short.
 
 ```yaml
 ---
@@ -115,7 +115,7 @@ endeavour_inventory:
         - '[[Ration]]'
         - link: '[[Fackel]]'      # an item with charges / a partial stack
           charges: 3
-        - name: Zwergischer Flachmann   # temporary item without its own note
+        - name: Dwarven hip flask   # temporary item without its own note
           plaetze: 1
     - container: '[[Gürteltasche]]'
       items:
@@ -124,7 +124,7 @@ currency: { cp: 12, sp: 30, gp: 8 }
 ---
 ```
 
-- Every **container** is a link to a container note. Its `Plaetze` sets how many slots it has.
+- Every **container** is a link to a container note. Its `Plaetze` (slots) sets how many slots it has.
 - Items are listed once per piece. Two rations = two lines.
 - **Temporary items** (`name` + `plaetze`) are for gear the DM hasn't written up yet. You can also create them in the app.
 - You don't have to write this by hand: with **Edit mode** on, dragging, searching and adding items in the app updates this note for you.
@@ -132,6 +132,8 @@ currency: { cp: 12, sp: 30, gp: 8 }
 ## Items
 
 Items are recognised by their **tag**. Their name is the file name.
+
+Tags stay German, as in the vault (`Gegenstand` = item).
 
 | Tag | For |
 | --- | --- |
@@ -141,7 +143,7 @@ Items are recognised by their **tag**. Their name is the file name.
 | `Gegenstand/Magischer_Gegenstand` | potions, magic items |
 | `Gegenstand/Ausrüstung`, `Werkzeug` | everything else |
 
-Example weapon:
+Example weapon (the fields are explained in [[For the DM#weapons]]):
 
 ```yaml
 ---
@@ -174,10 +176,10 @@ MaxGroesse: Klein     # largest item size it accepts
 
 The fields that matter most for the inventory:
 
-- **`Plaetze`**: how many slots the item takes (for a container: how many it holds)
-- **`Stapelgroesse`**: how many pieces share one slot (e.g. 10 chalk sticks)
-- **`BW_cap`** (armour only): the *Max BW* limit for evasion
-- **`Trageplatz`**: which body slot a wearable goes into (`Kopf`, `Umhang`, `Handschuhe`, `Gürtel`, `Stiefel`, `Halskette`, `Ring`, `Kleidung`), see [[For the DM#helmets-cloaks-gloves-belts-boots-necklaces-and-rings]]
+- **`Plaetze`** (slots): how many slots the item takes (for a container: how many it holds)
+- **`Stapelgroesse`** (stack size): how many pieces share one slot (e.g. 10 chalk sticks)
+- **`BW_cap`** (armour only): the *Max BW* limit (agility cap) for evasion
+- **`Trageplatz`** (wear slot): which body slot a wearable goes into (`Kopf` head, `Umhang` cloak, `Handschuhe` gloves, `Gürtel` belt, `Stiefel` boots, `Halskette` necklace, `Ring`, `Kleidung` clothing), see [[For the DM#helmets-cloaks-gloves-belts-boots-necklaces-and-rings]]
 
 ## Spells
 
@@ -203,25 +205,25 @@ A single spell:
 type: spell
 name: Flammenpfeil
 level: 0              # 0 = cantrip
-school: Feuer
-casting_time: 1 Aktion
+school: Feuer          # fire
+casting_time: 1 Aktion # 1 action
 actions: 1
 range: 12 m (8 Felder)
 components: [V, S]
-duration: Sofort
+duration: Sofort       # instantaneous
 classes: [Arkanist]
 target_kind: single
 damage: 1d10
-damage_type: Feuerschaden
+damage_type: Feuerschaden   # fire damage
 ---
-Ein Pfeil aus Glut zischt auf ein Ziel zu.
+An arrow of embers hisses towards a target.
 ```
 
 The note body becomes the spell's description in the app.
 
 ## Classes
 
-A note named like the class (e.g. `Arkanist.md`) can declare the base TP and RP a character gains per level. The app then calculates the maximums itself:
+A note named like the class (e.g. `Arkanist.md`, the arcanist) can declare the base TP and RP a character gains per level (`BasisTP` / `BasisRP`) and its core attributes (`Kernattribute`). The app then calculates the maximums itself:
 
 ```yaml
 ---

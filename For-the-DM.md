@@ -4,7 +4,9 @@ This page is for whoever maintains the shared vault: items, spells, classes and 
 
 ## Items
 
-An item is recognised by its **tag**. Its name in the app is the **file name**, so `Langschwert.md` is linked as `[[Langschwert]]`.
+An item is recognised by its **tag**. Its name in the app is the **file name**, so `Langschwert.md` (longsword) is linked as `[[Langschwert]]`.
+
+Tags and field names stay German, as in the vault. `Gegenstand` means item.
 
 | Tag | Kind |
 | --- | --- |
@@ -21,8 +23,8 @@ An item is recognised by its **tag**. Its name in the app is the **file name**, 
 | --- | --- | --- |
 | `Plaetze` | slots the item takes in a container | `2` |
 | `Stapelgroesse` | pieces that share one slot | `10` (chalk) |
-| `Größe` | size, checked against a container's `MaxGroesse` | `Klein`, `Mittel`, `Groß`, `Sehr groß` |
-| `Kosten` | price, shown in the detail view | `25 GM` |
+| `Größe` | size, checked against a container's `MaxGroesse` | `Klein` (small), `Mittel` (medium), `Groß` (large), `Sehr groß` (huge) |
+| `Kosten` | price, shown in the detail view | `25 GM` (gold pieces; `SM` silver, `KM` copper) |
 
 **Always set `Plaetze`.** It's the value the inventory relies on. Without it, the app has to estimate the slot cost.
 
@@ -46,7 +48,7 @@ Kosten: 25 GM
 ---
 ```
 
-For ranged or thrown weapons, add `SchadenFern`, `SchadensartFern` and the ranges `Range1` / `Range2` / `Range3`.
+The fields are range (`Reichweite`), damage (`Schaden`), damage type (`Schadensart`), armour penetration (`Rüstungsdurchschlag`), properties (`Eigenschaften`), minimum strength (`Mindeststärke`) and hands (`Hände`). For ranged or thrown weapons, add the ranged damage `SchadenFern`, its type `SchadensartFern` and the ranges `Range1` / `Range2` / `Range3`.
 
 Weapon properties (`[[Finesse]]`, …) are notes of their own. Players see them as hover previews.
 
@@ -84,9 +86,9 @@ A shield's `RK` never raises the armour class by itself. It's the bonus a player
 
 Players can equip these into the body slots of their character screen. The app needs to know which slot an item goes into. Any one of these works:
 
-- a **`Trageplatz:`** field on any item: `Kopf` (or `Helm`, `Hut`, `Kapuze`, `Krone`, `Stirnreif`), `Umhang` (or `Mantel`), `Handschuhe` (or `Armschienen`), `Gürtel`, `Stiefel` (or `Schuhe`), `Halskette` (or `Amulett`), `Ring`, `Kleidung` (worn on the body instead of armour)
-- a tag **`Gegenstand/Kleidung/<Platz>`**, e.g. `Gegenstand/Kleidung/Stiefel`
-- for magic items, an **`Art:`** that names the slot, e.g. `Art: Ring` or `Art: Wundersamer Gegenstand (Amulett)`
+- a **`Trageplatz:`** (wear slot) field on any item: `Kopf` (head; also `Helm`, `Hut`, `Kapuze`, `Krone`, `Stirnreif`), `Umhang` (cloak; also `Mantel`), `Handschuhe` (gloves; also `Armschienen`), `Gürtel` (belt), `Stiefel` (boots; also `Schuhe`), `Halskette` (necklace; also `Amulett`), `Ring`, `Kleidung` (clothing, worn on the body instead of armour). The English words (`head`, `cloak`, `gloves`, `belt`, `boots`, `necklace`, `ring`, `clothing`) work too.
+- a tag **`Gegenstand/Kleidung/<slot>`**, e.g. `Gegenstand/Kleidung/Stiefel`
+- for magic items, an **`Art:`** (kind) that names the slot, e.g. `Art: Ring` or `Art: Wundersamer Gegenstand (Amulett)`
 
 ```yaml
 ---
@@ -102,7 +104,7 @@ Without any of these, the item can't be equipped. Worn accessories don't change 
 
 Armour works the same way: a helmet written as armour (`Gegenstand/Rüstung` with `Trageplatz: Kopf`) goes into the head slot instead of the body slot.
 
-The figure on the character screen shows what is worn: the body armour by its `Klasse` (`Leicht`, `Mittel`, `Schwer`, or clothing), the weapon by its tag `Gegenstand/Waffe/<Form>` or its name (sword, dagger, axe, mace, staff, polearm, bow, crossbow).
+The figure on the character screen shows what is worn: the body armour by its `Klasse` (`Leicht` light, `Mittel` medium, `Schwer` heavy, or clothing), the weapon by its tag `Gegenstand/Waffe/<type>` (e.g. `Schwert`) or its name (sword, dagger, axe, mace, staff, polearm, bow, crossbow).
 
 ### Containers
 
@@ -118,7 +120,7 @@ Kosten: 5 SM
 
 The app won't let players put more into a container than `Plaetze` allows, or an item larger than `MaxGroesse`.
 
-An item's size is its **slot count** (rule *Gegenstandsgrößen*): 1 = Klein, 2 = Mittel, 3 = Groß, 4 or more = Sehr groß. Backpacks allow `Groß` at most (rule *Gepäck*: size 3), so an item with `Plaetze: 4` fits into no backpack. If the rules list an item as *Groß* (e.g. the tent), its note needs `Plaetze: 3`.
+An item's size is its **slot count** (rule note *Gegenstandsgrößen*, item sizes): 1 = `Klein` (small), 2 = `Mittel` (medium), 3 = `Groß` (large), 4 or more = `Sehr groß` (huge). Backpacks allow large at most (rule note *Gepäck*, pack: size 3), so an item with `Plaetze: 4` fits into no backpack. If the rules list an item as large (e.g. the tent), its note needs `Plaetze: 3`.
 
 ### Charges and stacks
 
@@ -129,11 +131,11 @@ Consumables with charges (torches, throwing knives, chalk) use `Stapelgroesse`. 
 If players need something that isn't in the vault yet, they can create a **temporary item** (name + slots). It carries a *Temporary* badge and is stored only in that character's inventory note:
 
 ```yaml
-- name: Zwergischer Flachmann
+- name: Dwarven hip flask
   plaetze: 1
 ```
 
-When you create a real note for it, the temporary entry is **not** replaced automatically. Either replace the line with a link (`- '[[Zwergischer Flachmann]]'`) in the inventory note, or have the player remove the temporary item in the app and add the real one via the search.
+When you create a real note for it, the temporary entry is **not** replaced automatically. Either replace the line with a link (`- '[[Dwarven hip flask]]'`) in the inventory note, or have the player remove the temporary item in the app and add the real one via the search.
 
 Tip: search all inventory notes for `name:` to find open temporary items.
 
@@ -144,16 +146,16 @@ Tip: search all inventory notes for `name:` to find open temporary items.
 type: spell
 name: Brennende Hände
 level: 1                 # 0 = cantrip
-school: Feuer
-casting_time: 1 Aktion
+school: Feuer          # fire
+casting_time: 1 Aktion # 1 action
 actions: 1
 range: 4,5 m
 components: [V, S]
-duration: Sofort
+duration: Sofort       # instantaneous
 classes: [Arkanist]
 target_kind: area        # single | area
 damage: 3d6
-damage_type: Feuerschaden
+damage_type: Feuerschaden   # fire damage
 ---
 Description of the spell…
 ```
@@ -162,7 +164,7 @@ For damage that grows with character level, add `damage_scaling` (see `Flammenpf
 
 ## Classes
 
-A note named like the class lets the app calculate TP and RP maximums, mark core attributes, roll class saves with advantage/disadvantage and show weapon/armour training:
+A note named like the class lets the app calculate TP and RP maximums, mark core attributes (`Kernattribute`), roll class saves (`Rettungswürfe`) with advantage (`Vorteil`) or disadvantage (`Nachteil`) and show weapon and armour training (`Übung.Waffen` / `.Rüstungen`):
 
 ```yaml
 ---
@@ -173,7 +175,7 @@ BasisRP: 0
 Kernattribute: ["[[Verstand]]", "[[Entschlossenheit]]"]
 Übung:
   Waffen: ["[[Einfache Waffen]]"]
-  Rüstungen: [keine]
+  Rüstungen: [keine]   # none
 Rettungswürfe:
   Vorteil: ["[[Verstandsrettungswürfe|VS-Rettungswürfe]]"]
   Nachteil: ["[[Stärkerettungswürfe|ST-Rettungswürfe]]"]
@@ -182,24 +184,24 @@ Rettungswürfe:
 
 Max TP = (level + 1) × (BasisTP + KO), max RP = (level + 1) × (BasisRP + EN / 2). Subclasses work the same way. Their values are added to the class values.
 
-## Features (Merkmale)
+## Features
 
-A feature note is tagged `Merkmal` and says when it's used with `Einsatz`:
+A feature note is tagged `Merkmal` (feature) and says when it's used with `Einsatz` (usage):
 
 ```yaml
 ---
 tags:
   - Merkmal
-Einsatz: "[[Reaktion]]"   # "[[Aktion]]", "[[Reaktion]]" or Passiv
+Einsatz: "[[Reaktion]]"   # "[[Aktion]]" (action), "[[Reaktion]]" (reaction) or Passiv (passive)
 Beschreibung: Short text shown in the app.
 ---
 ```
 
-Characters link it under `Merkmale:`. The app sorts it into **Actions**, **Reactions** or **Passive**. Without `Beschreibung`, the first paragraph of the note is shown.
+Characters link it under `Merkmale:`. The app sorts it into **Actions**, **Reactions** or **Passive**. Without `Beschreibung` (description), the first paragraph of the note is shown.
 
 ## Rules notes
 
-Every note can be linked: conditions, damage types, weapon properties, rules like `Ausweichwert` or `Erschöpfung`. The app shows the linked note as a hover preview, just like Obsidian does.
+Every note can be linked: conditions, damage types, weapon properties, rules like `Ausweichwert` (evasion) or `Erschöpfung` (exhaustion). The app shows the linked note as a hover preview, just like Obsidian does.
 
 - Tag your rules with `Regeln/Endeavour`. The app uses this to recognise the vault as an Endeavour vault (**Ruleset** badge in the header).
 - Folders starting with `.` (e.g. `.obsidian`, `.trash`) are skipped.
