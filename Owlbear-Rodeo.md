@@ -81,6 +81,8 @@ Owlbear's player list (top right in the GM window) shows the second connection.
 | Problem | What to do |
 | --- | --- |
 | The box under the d20 stays empty or the panel doesn't open | Wait a few seconds. If nothing happens, reload the Owlbear page (F5) and click the d20 once. |
+| The panel stays white right after an update | Your browser still holds the previous version for a few minutes. Close the panel, reload the Owlbear page with Ctrl+F5 (or wait a few minutes) and open it again. |
+| The panel moved after resizing the window | It moves back next to Owlbear's tools a moment after you stop resizing, and reloads on the page it showed. |
 | I can't change anything on my character's sheet | Tick **My character** on the bar above the sheet, and switch on **Edit**. Without it the sheet of a linked character is read-only. |
 | Changes from the room didn't reach my vault | Your companion was closed. Open your character: the notice above the sheet offers **Save Owlbear values**. |
 | The token in Clash still has its old name | Linking renames it. For a token linked before this existed, click **Unlink** and **Link** again. |
