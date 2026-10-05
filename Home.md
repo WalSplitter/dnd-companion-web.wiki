@@ -15,6 +15,7 @@
 | Move notes from the old German sheet format | [[Migrating from the Legacy Format]] |
 | Fix something that isn't working | [[FAQ and Troubleshooting]] |
 | Prepare items and spells as a DM | [[For the DM]] |
+| Play in Owlbear Rodeo, with live HP and the Clash! tracker | [[Owlbear Rodeo]] |
 
 ## Quick facts
 

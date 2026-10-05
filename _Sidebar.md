@@ -6,6 +6,7 @@
 - [[Getting Started]]
 - [[Vault Setup]]
 - [[Endeavour Rules]]
+- [[Owlbear Rodeo]]
 - [[FAQ and Troubleshooting]]
 
 **For the DM**
