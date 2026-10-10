@@ -1,29 +1,30 @@
 # D&D Companion Wiki
 
-**D&D Companion** is a local-first character sheet that reads your Obsidian vault directly in the browser. Your characters, items and spells become an interactive sheet — no server, no account, no cloud sync. Your notes never leave your machine.
+**D&D Companion** is a character sheet that reads your Obsidian vault directly in the browser, from a folder on your device or from your group's GitHub repository. Your characters, items and spells become an interactive sheet. No server, no database, no account.
 
 👉 **Open the app:** <https://walsplitter.github.io/dnd-companion-web/>
-(use Chrome or Edge if you want to save changes)
 
 ## Where to start
 
 | I want to… | Read |
 | --- | --- |
 | Open my character and play | [[Getting Started]] |
+| Use a vault from GitHub, on any device | [[GitHub Sync]] |
+| Play in Owlbear Rodeo, with live HP and the Clash! tracker | [[Owlbear Rodeo]] |
 | Set up a vault or add characters, items and spells | [[Vault Setup]] |
 | Understand how the Endeavour / Nimble rules show up in the app | [[Endeavour Rules]] |
-| Move notes from the old German sheet format | [[Migrating from the Legacy Format]] |
-| Fix something that isn't working | [[FAQ and Troubleshooting]] |
 | Prepare items and spells as a DM | [[For the DM]] |
-| Play in Owlbear Rodeo, with live HP and the Clash! tracker | [[Owlbear Rodeo]] |
+| Move notes from the old German sheet format | [[Migrating from the Legacy Format]] |
+| Look up the exact frontmatter the app reads | [[Vault Formats]] |
+| Change the look | [[Themes]] |
+| Fix something that isn't working | [[FAQ and Troubleshooting]] |
+| Build the app or add a vault format | [[Development]] |
 
 ## Quick facts
 
-- **Your data stays local.** The app is only *served* from GitHub Pages. Your vault is read from your own disk and is never uploaded.
-- **Read-only until you say so.** Nothing is written to your notes until you click **Enable editing**. Changes go into the exact YAML key they came from, and your formatting and comments are kept.
-- **Browser support:** Chrome, Edge and Opera can view *and* save. Firefox and Safari can only view. Brave needs `brave://flags/#file-system-access-api` enabled.
+- **No server in between.** The app is only *served* from GitHub Pages. A vault folder is read from your own disk; a GitHub vault is loaded from your repository and saved back as commits, straight from the browser.
+- **Read-only until you say so.** Nothing is written to your notes until you switch on **Edit**. Changes go into the exact YAML key they came from, and your formatting and comments are kept.
+- **Browser support:** a vault **folder** can be saved to in Chrome, Edge and Opera; Firefox and Safari open it read-only. Brave needs `brave://flags/#file-system-access-api` enabled. A vault from **GitHub** works fully in every browser.
 - **Try it without a vault:** click **Explore the sample vault** on the start page.
 
-## For developers
-
-Building the app, its architecture and the exact vault schema are documented in the [README](https://github.com/WalSplitter/dnd-companion-web#readme). Bugs and feature ideas go to [Issues](https://github.com/WalSplitter/dnd-companion-web/issues).
+Bugs and feature ideas go to [Issues](https://github.com/WalSplitter/dnd-companion-web/issues).

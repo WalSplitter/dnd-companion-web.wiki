@@ -243,7 +243,7 @@ Max TP = (level + 1) × (BasisTP + KO), max RP = (level + 1) × (BasisRP + EN / 
 - A link that can't be found is shown as *Unresolved*. Check the spelling against the target note's `name` or file name.
 - An empty character list means no note has `type: character`.
 
-The full technical schema (including the plain D&D 5e format) is in the [README](https://github.com/WalSplitter/dnd-companion-web#vault-formats).
+The full technical schema (including the plain D&D 5e format) is in [[Vault Formats]].
 
 ---
 

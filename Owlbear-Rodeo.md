@@ -11,7 +11,13 @@ The companion runs as an extension inside [Owlbear Rodeo](https://www.owlbear.ro
 2. Turn the extension on for your room (when creating the room, or by editing it). Everyone who joins the room gets it automatically. Players don't install anything.
 3. A **d20** appears in the toolbar at the top left. Click it to open the companion as a panel. Opening takes a moment: a small box under the icon says so. Wait for the panel, and don't click the icon again meanwhile, as that cancels the opening. Once the panel is open, click the icon again to dock it left or right, narrow or wide, or to close it.
 
-Inside Owlbear, vaults open **from GitHub** or the sample. Browsers don't let embedded pages open folders on your device. Owlbear keeps its own storage, so enter your GitHub access token there once, even if you already use the app elsewhere.
+## The panel
+
+- The companion opens as a panel at the right edge and stays open while you use the map, the players list or other extensions. Owlbear doesn't let extensions be dragged around freely; the d20's menu docks it left or right, narrow or wide.
+- **–** at the top right minimizes it to a round d20 button next to the arrow that collapses Owlbear's tools, ringed by your character's HP. A click on it (or on the d20 in the toolbar) brings the panel back as it was. **✕** closes it.
+- The panel follows the window's size without reloading. Drag its inner edge, its bottom edge or the corner between them to size it for your screen (the arrow keys work on a focused grip, too). A double click on a grip returns to the default. Narrow or wide in the d20's menu also resets a dragged width.
+
+Inside Owlbear, vaults open **from GitHub** ([[GitHub Sync]]) or the sample. Browsers don't let embedded pages open folders on your device. Owlbear keeps its own storage, so enter your GitHub access token there once, even if you already use the app elsewhere.
 
 ## Who does what
 

@@ -4,15 +4,17 @@ This page gets you from zero to your character sheet in a few minutes. No instal
 
 Go to **<https://walsplitter.github.io/dnd-companion-web/>**.
 
-Use **Chrome, Edge or Opera** if you want to save changes to your notes. Firefox and Safari work too, but only read-only (see [[FAQ and Troubleshooting]]).
+To save changes to a vault **folder**, use **Chrome, Edge or Opera**; Firefox and Safari open folders read-only (see [[FAQ and Troubleshooting]]). A vault on **GitHub** can be edited in any browser, phones included.
 
-> 💡 Just want to look around? Click **Start the adventure** under *Explore the sample vault*. It opens a small example vault with two heroes, and nothing on your disk is touched.
+> 💡 Just want to look around? Click **Start the adventure** under *Explore the sample vault*. It opens a small example vault with a party of six. Every control can be tried, but nothing is saved: a reload or **Reset** next to the *Demo* badge restores it.
 
 ## 2. Open your vault
 
-On the start page, click **Choose folder…** and select the **root folder of your Obsidian vault**. You can also drag the folder anywhere onto the page.
+**From a folder:** on the start page, click **Choose folder…** and select the **root folder of your Obsidian vault**. You can also drag the folder anywhere onto the page.
 
-- The app only **reads** the folder. Nothing is uploaded; everything stays on your device.
+**From GitHub:** click **Connect repository…** under *Open from a repository*, and enter the repository and your access token. Setting this up is explained in [[GitHub Sync]].
+
+- A folder is only **read**. Nothing is uploaded; everything stays on your device.
 - Large vaults take a moment. The header shows `Loading (x/y)` while notes are read.
 - Next time, your vault appears under **Continue your journey**. One click reopens it, straight to the last character you looked at. The browser may ask you to grant access again.
 
@@ -30,7 +32,7 @@ If the list is empty, the vault has no notes the app recognises as characters. S
 
 ## 4. Turn on editing (optional)
 
-As long as the header shows **🔒 Edit mode**, the sheet is view-only. Click it once and allow the browser to write to the folder. The button then shows **🔓 Editing on**.
+As long as the header shows **Edit** with a closed lock, the sheet is view-only. Click it once and allow the browser to write to the folder. The button then shows **Editing on**. (A vault from GitHub needs no click: editing is on if your token may push. Changes are committed a few minutes later, see [[GitHub Sync]].)
 
 From now on, changes are written straight into your notes:
 
@@ -41,7 +43,7 @@ From now on, changes are written straight into your notes:
 
 Only the one value you changed is updated in the note. Formatting and comments stay as they are. If a save fails, the change is rolled back and shows up in the error log with a **Retry** button.
 
-> The browser forgets the write permission when you close the tab. After reopening, just click **🔒 Edit mode** again.
+> The browser forgets the write permission when you close the tab. After reopening, just click **Edit** again.
 
 ## 5. Play
 
@@ -53,7 +55,7 @@ Only the one value you changed is updated in the note. Formatting and comments s
 
 ## 6. Make it yours
 
-Top right you can switch the **language** (English / German) and pick one of **eight colour themes**.
+Top right you can switch the **language** (English / German) and pick a **theme**: colour palettes, class themes and animated topic themes. See [[Themes]].
 
 ---
 

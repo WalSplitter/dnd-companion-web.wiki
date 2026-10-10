@@ -1,14 +1,15 @@
 ## Saving and editing
 
 ### The app says "Read-only" and I can't change anything
-Your browser can't write files. Only **Chrome, Edge and Opera** support it (Chromium-based browsers). Firefox and Safari can show your vault, but not save changes. Open the app in Chrome or Edge instead.
+Your browser can't write files. Only **Chrome, Edge and Opera** support it (Chromium-based browsers). Firefox and Safari can show a vault folder, but not save changes. Open the app in Chrome or Edge instead, or keep the vault on GitHub: a vault opened [[from a repository|GitHub Sync]] saves in every browser.
 
 ### I use Brave and editing doesn't work
 Brave is Chromium-based but switches the needed feature off. Open `brave://flags/#file-system-access-api`, set it to **Enabled** and restart Brave.
 
-### I clicked "Edit mode" and nothing is saved
-- Check the button: **🔓 Editing on** means saving is active. **🔒 Denied — retry** means the browser permission was refused; click it again and choose *Allow* / *Edit files*.
-- The browser forgets the permission when the tab is closed. After reopening, click **🔒 Edit mode** again.
+### I clicked "Edit" and nothing is saved
+- Check the button: **Editing on** means saving is active. **Editing denied — retry** means the browser permission was refused; click it again and choose *Allow* / *Edit files*.
+- The browser forgets the permission when the tab is closed. After reopening, click **Edit** again.
+- For a vault from GitHub, changes are collected and committed a few minutes later. The cloud next to the lock shows what is still waiting; see [[GitHub Sync#saving-changes]].
 
 ### A change didn't save / I see an error
 When saving fails, the change is **rolled back**, so nothing half-written ends up in your note. The error appears in the error log with:
@@ -43,7 +44,7 @@ Drag & drop only works in Chrome/Edge, and it needs a **folder**, not a single f
 The app reads every Markdown file in the folder. If you picked a folder *above* your vault (e.g. your whole Documents folder), pick the vault folder itself.
 
 ### Is my vault uploaded anywhere?
-No. The app is only *delivered* from GitHub Pages. Your notes are read directly from your disk in the browser and never leave your device. There is no server that could receive them.
+No. The app is only *delivered* from GitHub Pages. A vault folder is read directly from your disk in the browser and never leaves your device. A vault from GitHub is downloaded from your repository and changes go back to it as commits, straight from the browser. There is no server of ours in between that could receive anything.
 
 ## Characters and content
 

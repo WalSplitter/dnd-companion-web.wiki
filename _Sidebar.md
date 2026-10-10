@@ -4,14 +4,20 @@
 
 **For players**
 - [[Getting Started]]
+- [[GitHub Sync]]
+- [[Owlbear Rodeo]]
 - [[Vault Setup]]
 - [[Endeavour Rules]]
-- [[Owlbear Rodeo]]
+- [[Themes]]
 - [[FAQ and Troubleshooting]]
 
 **For the DM**
 - [[For the DM]]
 - [[Migrating from the Legacy Format]]
+
+**Reference**
+- [[Vault Formats]]
+- [[Development]]
 
 **Project**
 - [Source code](https://github.com/WalSplitter/dnd-companion-web)
