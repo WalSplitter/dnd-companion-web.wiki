@@ -1,6 +1,6 @@
 # Owlbear Rodeo
 
-The companion runs as an extension inside [Owlbear Rodeo](https://www.owlbear.rodeo), right next to the map. During a session the room holds the values that change round by round (HP, temp HP, resilience, AC), so everyone sees them at once, and each player's companion saves their own character back to the vault.
+The companion runs as an extension inside [Owlbear Rodeo](https://www.owlbear.rodeo), right next to the map. During a session the room holds the values that change round by round (HP, temp HP, resilience, mana, AC, conditions, initiative), so everyone sees them at once, and each player's companion saves their own character back to the vault.
 
 ## Install the extension (GM)
 
@@ -23,9 +23,11 @@ Inside Owlbear, vaults open **from GitHub** ([[GitHub Sync]]) or the sample. Bro
 
 | Who | What to do |
 | --- | --- |
-| **GM** | Open **Game table**, select a token on the map, choose the character and click **Link**. The token is renamed after the character. Its values from the vault become the room's live values. |
+| **GM** | Right-click a token and choose **Link to a character**, or open **Game table** and select the token on the map. Choose the character and click **Link**. The token is renamed after the character. Its values from the vault become the room's live values. |
 | **Player** | Open your character in the companion and tick **My character**, then switch on **Edit**. From then on, changes made anywhere in the room are saved to your vault. |
-| **Everyone** | **Game table → Party, live** and the sheets of linked characters show the live values. |
+| **Everyone** | **Game table → Party, live** and the sheets of linked characters show the live values. Right-click a linked token and choose **Open character sheet** to jump to its sheet. While a sheet is open, clicking another linked token on the map switches to that character's sheet. |
+
+A token that was linked in an earlier session comes back on its own: the GM's companion puts every linked character in the scene into the room again. **Remove** on the game table takes a character out of the room and unlinks its tokens.
 
 ### How a change travels
 
@@ -67,7 +69,38 @@ Rolls on the sheet of a linked character go to the whole room:
 - **A damage roll (weapon or spell) flares out of the token**: two rings sweep outwards and the total rises on the **right**. The colour follows the damage type (fire orange, cold blue, necrotic purple, …) and turns red and bigger on a critical hit (Shift+click).
 - **Checks and saves come as a notification** for everyone, e.g. `🎲 Borin Eisenfaust · Perception: 14  [12] + 2`. ✦ marks a natural 20, ✗ a natural 1. Attacks and damage come as a notification too, if the character has no token on the current map.
 
-Each player can switch this off with **Show rolls in the room** on the bar above the sheet. Rolls on unlinked characters stay in the companion.
+**Show rolls** on the bar above the sheet sets who sees them, for each player:
+
+| Setting | Who sees the roll |
+| --- | --- |
+| **to everyone** | The whole room: notification and effect on the token. |
+| **to the GM only (hidden)** | Only the GM. Marked with 🔒. Hidden rolls still reach every player's browser, they are only not shown there. They are not protected against a look into the browser's developer tools. |
+| **to no one** | Nobody. The roll stays in the companion. |
+
+Rolls on unlinked characters stay in the companion.
+
+## Initiative
+
+Rolling initiative on the sheet of a linked character enters it at the table. Endeavour characters roll twice: **Turn order** (Instinkt) and **Starting AP** (Beweglichkeit, which also gives the action points). **Game table → Party, live** then lists the party in turn order, with the action points. The GM resets everyone's initiative with **Reset initiative** before the next fight.
+
+If the token is in Owlbear's own **Initiative Tracker**, the turn order roll is written there as well. The same goes for Clash, as long as the token already has an initiative field there. Initiative is entered even with **Show rolls** set to *to no one*.
+
+## Conditions on the token
+
+Conditions (rule `Zustände`, e.g. *Liegend*, *Blind*, *Verängstigt*) and exhaustion show as a ring around the token:
+
+- **One condition** (or exhaustion alone): a coloured ring with a medallion and the condition's name. Exhaustion shows its level as a red number.
+- **Several**: one bronze ring with a medallion for each, side by side over the top. Exhaustion comes first. From seven on, the last medallion shows *+n*.
+- **Mana** is a blue arc on the left of the token.
+
+The lower half stays free for Clash's HP bar. Every player's browser draws the rings for itself; nothing is added to the scene.
+
+**Who sets conditions:** the GM, and the player who ticked **My character**. Use the bar above the sheet, or the **Game table**. The player's companion saves them to the character's note (`conditions.active`, see [[Vault Setup]]). When the character enters a new room, it brings its conditions along.
+
+## Game table for the GM
+
+- **Party, live** shows each linked character's HP, RP, AC, mana, passive perception, exhaustion, conditions and initiative.
+- **Hand out loot**: choose a character and an item. An item with a note in the vault goes into the inventory with all its stats. Anything else becomes a temporary item with the number of slots you set. The loot waits in the room until the player's companion is open with **Edit** on, and then lands in the inventory by itself. **Withdraw** takes back loot that hasn't arrived yet.
 
 ## Testing the player side as a GM
 
@@ -93,7 +126,10 @@ Owlbear's player list (top right in the GM window) shows the second connection.
 | Changes from the room didn't reach my vault | Your companion was closed. Open your character: the notice above the sheet offers **Save Owlbear values**. |
 | The token in Clash still has its old name | Linking renames it. For a token linked before this existed, click **Unlink** and **Link** again. |
 | Temp HP don't show up in Clash | Turn on the temp HP column in Clash's settings. Until then Clash has no field for them. |
-| No effect on the token | The character must be linked to a **visible** token on the current map, and **Show rolls in the room** must be on. Effects only come from the sheet of a linked character. |
+| No effect on the token | The character must be linked to a **visible** token on the current map, and **Show rolls** must be set to *to everyone* (or *to the GM only*, for the GM's screen). Effects only come from the sheet of a linked character. |
+| No condition rings or mana arc after an update | The rings are drawn by the background page. Reload the Owlbear page (F5). With a local build, restart `npm run dev` first. |
+| Loot doesn't arrive | The player's companion must be open, with **My character** ticked and **Edit** on. Until then the loot waits on the **Game table**. |
+| A linked token is missing from *Party, live* | Only the GM's companion adds it. Open the companion as GM with the vault that has the character. |
 | Two d20 buttons, everything happens twice | The extension is added twice (e.g. the released version and a local one). Turn one of them off for the room. |
 
 ## Testing a development build

@@ -80,6 +80,7 @@ features:
     usage: action        # action | reaction | passive (default)
 conditions:
   exhaustion: 1
+  active: [Liegend, Verängstigt]   # conditions of rule Zustände; optional
 ---
 ```
 
@@ -95,6 +96,7 @@ Good to know:
 - **`Merkmale`** (German for features) / **`features`** are shown split into actions, reactions and passive (see [[Endeavour Rules#features]]).
 - Endeavour sheets need **no** `abilities`, `proficiency_bonus` or `armor_class`: the app calculates everything from `nimble_attributes` and the linked notes.
 - **`backstory`**, **`personality`**, **`ideals`**, **`bonds`**, **`flaws`** and **`appearance`** fill the **Biography** tab. All are optional; the tab only appears when there is something to show. `appearance` is either a text or a list of fields (`gender`, `age`, `size`, `height`, `weight`, `eyes`, `hair`, `skin`; any other key is shown as written). The German blocks of the old sheet work too: `Persönlichkeit` (personality, with `Persönlichkeitsmerkmale` traits, `Ideale` ideals, `Bindungen` bonds, `Makel` flaws) and `Aussehen` (appearance, with `Geschlecht` gender, `Alter` age, `Größe` height, `Augenfarbe` eye colour, …).
+- **`conditions.active`** lists the conditions the character has, by the names of the rule notes in `Regeln/Zustände` (e.g. `Liegend`, `Blind`). You don't need to write it by hand: in edit mode the sheet's header sets and removes conditions, and in Owlbear Rodeo the player's companion saves them (see [[Owlbear Rodeo#conditions-on-the-token]]). Without conditions the key is left out.
 - **`formation`** sets where the character stands in the party lineup on the character list. Without it, the main class decides: melee classes in front, skirmishers and support casters in the middle, full casters at the back.
 - **`[[Links]]` inside descriptions** become hover previews in the app.
 - The note body below the frontmatter is shown as the backstory on the **Biography** tab, unless the note sets `backstory:`, which then takes its place.

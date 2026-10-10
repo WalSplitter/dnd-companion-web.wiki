@@ -76,6 +76,10 @@ Each exhaustion level:
 
 At the **6th level** the character dies (shown as *Dead*).
 
+## Conditions
+
+The sheet's header shows the conditions the character has (rule `Zustände`, e.g. *Liegend*, *Blind*), each with its symbol. In edit mode, **Add condition …** sets one and **×** removes it. They are saved in the note as `conditions.active` (see [[Vault Setup]]). In Owlbear Rodeo they also show as a ring on the token (see [[Owlbear Rodeo#conditions-on-the-token]]).
+
 ## Rests
 
 The **Rest** button shows exactly what each rest restores *before* anything changes. All percentages round down.
