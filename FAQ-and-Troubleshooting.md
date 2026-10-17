@@ -20,7 +20,9 @@ When saving fails, the change is **rolled back**, so nothing half-written ends u
 Common causes: the note is open with unsaved changes in another program, the file was moved or renamed, or its YAML is broken (see below).
 
 ### Does the app mess up my notes?
-No. It changes **only the one value** you edited (e.g. `current: 21` → `current: 18`). Formatting, comments, key order and the note text stay untouched. The only exceptions are lists: the inventory (`endeavour_inventory` or `inventory`), the equipment keys (`armor`, `shield`, `cloak`, `gloves`, `boots`, `necklace`, `rings`) and the `attacks` list are each rewritten as a whole block, but nothing outside them.
+No. It changes **only the one value** you edited (e.g. `current: 21` → `current: 18`). Formatting, comments, key order and the note text stay untouched. The only exceptions are lists: the inventory (`endeavour_inventory` or `inventory`), the equipment keys (`armor`, `shield`, `cloak`, `gloves`, `boots`, `necklace`, `rings`), the `attacks` list and the `journal` list are each rewritten as a whole block, but nothing outside them.
+
+The app creates only one kind of note itself: `Tagebuch <Name>.md`, with a character's first journal entry. An existing note is never overwritten.
 
 If the app isn't sure where a value belongs, it refuses to save instead of guessing.
 
@@ -63,6 +65,18 @@ The lineup places characters by their main class. Set `formation: front`, `middl
 
 ### The Biography tab is missing
 It only appears when the character has a backstory (`backstory:` or text in the note body) or any of `personality`, `ideals`, `bonds`, `flaws` or `appearance`. See [[Vault Setup#characters]].
+
+### My journal entry isn't saved
+Saving needs **Edit mode**, like every other change; without it the **Journal** tab says *Switch on editing to write in the journal*. The entries go into `Tagebuch <Name>.md` next to the character (the tab names the file at the bottom). On a vault from GitHub, they are committed with the next sync. See [[Journal]].
+
+### The skill tree is empty or says the class has no level table
+The class note needs a `## Klassentabelle` with a `Stufe` and a `Merkmale` column, and the character's `class` entry has to name that note exactly. See [[Skill Tree#for-the-dm-the-level-table]].
+
+### The skill tree shows "Merkmal: …" placeholders instead of subclass features
+The character has no `subclass:` in its `class` entry, or the subclass note has no `Stufe` / `Merkmal` table. The details panel of a placeholder says which.
+
+### A skill tree tile has an unfitting icon
+The icon is picked from keywords in the name and description. Set `Icon:` on the feature note to choose one, see [[Skill Tree#icons]].
 
 ### A character appears twice
 Probably an old legacy sheet and a new sheet for the same character. Move the old one out of the vault (see [[Migrating from the Legacy Format]]).

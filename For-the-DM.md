@@ -184,6 +184,26 @@ Rettungswürfe:
 
 Max TP = (level + 1) × (BasisTP + KO), max RP = (level + 1) × (BasisRP + EN / 2). Subclasses work the same way. Their values are added to the class values.
 
+### Level table for the skill tree
+
+Below a **`## Klassentabelle`** heading, a table with the features per level builds the [[Skill Tree]] for every character of the class:
+
+```markdown
+## Klassentabelle
+
+| Stufe | Merkmale                                   | Hinterhältiger Angriff |
+|:-----:| ------------------------------------------ |:----------------------:|
+|   1   | [[Hinterhältiger Angriff]], [[Gaunersprache]] | 1W6                 |
+|   3   | [[Gaunerwerkzeuge\|Werkzeug]], [[Hinterhältiger Angriff]] (2) | 1W8 |
+|   7   | Merkmal: Werkzeug, [[Hinterhältiger Angriff]] (3) | 2W8          |
+```
+
+- `Stufe` is the level, `Merkmale` links the feature notes. Linking a note again on a later level (optionally with `(2)`) makes it a rank.
+- Further columns are shown as values per level.
+- `Name_Subklassen: "[[Gaunerwerkzeuge|Werkzeug]]"` on the class note marks which link is the subclass choice; `Merkmal: Werkzeug` rows are the subclass's features. The subclass note itself has a `Stufe` / `Merkmal` table.
+
+All details, including icons, are on [[Skill Tree#for-the-dm-the-level-table]].
+
 ## Features
 
 A feature note is tagged `Merkmal` (feature) and says when it's used with `Einsatz` (usage):
@@ -199,6 +219,11 @@ Beschreibung: Short text shown in the app.
 
 Characters link it under `Merkmale:`. The app sorts it into **Actions**, **Reactions** or **Passive**. Without `Beschreibung` (description), the first paragraph of the note is shown.
 
+For the [[Skill Tree]], a feature note can also have:
+
+- an **`## Optionen`** (options) section listing the choices of a pick-one feature (`- **Name**: text`),
+- an **`Icon:`** field to choose the tile's icon (`schwert`, `flamme`, `herz`, … see [[Skill Tree#icons]]).
+
 ## Rules notes
 
 Every note can be linked: conditions, damage types, weapon properties, rules like `Ausweichwert` (evasion) or `Erschöpfung` (exhaustion). The app shows the linked note as a hover preview, just like Obsidian does.
@@ -213,6 +238,7 @@ Every note can be linked: conditions, damage types, weapon properties, rules lik
 - [ ] Armour has `BW_cap` if it limits evasion
 - [ ] Spell has `type: spell`, `name` and `level`
 - [ ] Class note has `BasisTP` / `BasisRP`
+- [ ] Class note has a `## Klassentabelle` (and `Name_Subklassen` if it has subclasses); open the **Skill tree** tab of a character of that class
 - [ ] Feature note has the `Merkmal` tag and `Einsatz` (unless it's passive)
 - [ ] Open the app, search for the new item, check hover previews: no *Unresolved* links
 

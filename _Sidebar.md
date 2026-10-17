@@ -4,6 +4,8 @@
 
 **For players**
 - [[Getting Started]]
+- [[Journal]]
+- [[Skill Tree]]
 - [[GitHub Sync]]
 - [[Owlbear Rodeo]]
 - [[Vault Setup]]

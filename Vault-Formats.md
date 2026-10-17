@@ -56,6 +56,35 @@ The older German blocks `Persönlichkeit` (`Persönlichkeitsmerkmale`, `Ideale`,
 
 The **lineup** on the character list places each character by the main class: melee classes in front, skirmishers and support casters in the middle, full casters at the back. `formation: front | middle | back` (or `vorne` / `mitte` / `hinten`) overrides it.
 
+### Journal
+
+The **Journal** tab reads and writes a `journal:` list (oldest first). It lives on `Tagebuch <Name>.md` in the character's folder, linked back with `Charakter: "[[<character file name>]]"`; the app creates that note with the first entry. A `journal:` on the character's own file, or on any other back-linked note, is used instead.
+
+| Key | Meaning |
+| --- | --- |
+| `kind` | `note` (default), `quest`, `npc`, `place`, `loot`, `lore` |
+| `text` | Markdown, `[[Wikilinks]]` allowed |
+| `title` | optional |
+| `session` | session number, optional |
+| `date` | `YYYY-MM-DD`, optional (quoted, so YAML keeps it as text) |
+| `pinned` | `true` keeps it at the top |
+| `done` | `true` for a completed quest |
+
+A bare string in the list is read as a plain note. The whole list is rewritten when an entry changes; `false` flags are left out.
+
+### Class progression
+
+The **Skill tree** tab reads the class note's first table with a `Stufe` / `Level` column and a `Merkmale` / `Features` column (any table in the body; the app's own notes keep it under `## Klassentabelle`):
+
+- Feature cells are comma-separated `[[Links]]` (`\|` escapes an alias pipe inside a table), optionally followed by a rank (`(2)`). The same link on several levels forms one feature with ranks.
+- The link to the note named in `Name_Subklassen` (or to `Subklasse` / `Subclass`) is the subclass choice; later links to it, and text cells containing `Merkmal` (`Merkmal: Kampfarchetyp`, `Pfadmerkmal`), are the subclass's features of that level.
+- The chosen subclass (`class[].subclass`) is a note with its own `Stufe` / `Merkmal` table; its features replace those rows, its extra columns add values.
+- Extra columns are values per level. Dataview cells are evaluated for simple expressions: `this.path.to.value`, string and number literals joined with `+`. Anything else, empty cells and `0` are skipped.
+- Each feature's description, usage, options (`## Optionen` list) and icon (`Icon:`) come from its note, else from the character's own `features` entry of the same name.
+- Without a table, the character's `features` whose `source` names the class and a level (`Waldläufer 2`) are used.
+
+Both rulesets read the same format, so the old German vault's class tables work as they are.
+
 ### Templates
 
 Notes under a path containing `vorlage` (e.g. `Kampagne/Gruppe/_Vorlage Charakter/`) are treated as blank templates: they never show up as characters or spells, even with `type: character`, but links to them still resolve.

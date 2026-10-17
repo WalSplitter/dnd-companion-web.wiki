@@ -11,8 +11,9 @@ Kampagne/Gruppe/<Character>/   ← campaign / party
     <Character>.md          ← character sheet
     Inventar <Character>.md ← inventory & coins
     Spell Sheet <Character>.md ← spells (casters only)
+    Tagebuch <Character>.md ← journal, created by the app with the first entry
 Gegenstände/               ← items, weapons, armour, containers
-Klassen/                   ← class notes (TP/RP per level)
+Klassen/                   ← class notes (TP/RP, level table for the skill tree)
 Regeln/                    ← rules notes, shown as link previews
 ```
 
@@ -30,6 +31,7 @@ portrait: "[[Borin Eisenfaust Portrait.svg]]"
 class:
   - name: Krieger   # the class note's name (warrior)
     level: 4
+    subclass: Pfad des Bergherzens   # optional: the subclass note's name
 species: Mountain dwarf
 background: Soldier
 alignment: Lawful good
@@ -97,6 +99,7 @@ Good to know:
 - Endeavour sheets need **no** `abilities`, `proficiency_bonus` or `armor_class`: the app calculates everything from `nimble_attributes` and the linked notes.
 - **`backstory`**, **`personality`**, **`ideals`**, **`bonds`**, **`flaws`** and **`appearance`** fill the **Biography** tab. All are optional; the tab only appears when there is something to show. `appearance` is either a text or a list of fields (`gender`, `age`, `size`, `height`, `weight`, `eyes`, `hair`, `skin`; any other key is shown as written). The German blocks of the old sheet work too: `Persönlichkeit` (personality, with `Persönlichkeitsmerkmale` traits, `Ideale` ideals, `Bindungen` bonds, `Makel` flaws) and `Aussehen` (appearance, with `Geschlecht` gender, `Alter` age, `Größe` height, `Augenfarbe` eye colour, …).
 - **`conditions.active`** lists the conditions the character has, by the names of the rule notes in `Regeln/Zustände` (e.g. `Liegend`, `Blind`). You don't need to write it by hand: in edit mode the sheet's header sets and removes conditions, and in Owlbear Rodeo the player's companion saves them (see [[Owlbear Rodeo#conditions-on-the-token]]). Without conditions the key is left out.
+- **`subclass`** in a `class` entry names the subclass note. The [[Skill Tree]] shows its features in their own lane, and its `BasisTP` / `BasisRP` add to the class's.
 - **`formation`** sets where the character stands in the party lineup on the character list. Without it, the main class decides: melee classes in front, skirmishers and support casters in the middle, full casters at the back.
 - **`[[Links]]` inside descriptions** become hover previews in the app.
 - The note body below the frontmatter is shown as the backstory on the **Biography** tab, unless the note sets `backstory:`, which then takes its place.
@@ -130,6 +133,24 @@ currency: { cp: 12, sp: 30, gp: 8 }
 - Items are listed once per piece. Two rations = two lines.
 - **Temporary items** (`name` + `plaetze`) are for gear the DM hasn't written up yet. You can also create them in the app.
 - You don't have to write this by hand: with **Edit mode** on, dragging, searching and adding items in the app updates this note for you.
+
+## Journal
+
+You don't have to set anything up. The first entry on the **Journal** tab creates `Tagebuch <Character>.md` next to the character (see [[Journal]]):
+
+```yaml
+---
+Charakter: "[[Borin Eisenfaust]]"
+journal:
+  - session: 5
+    date: '2026-09-25'
+    kind: note            # note | quest | npc | place | loot | lore
+    title: Die Nacht im Lager
+    pinned: true
+    text: |-
+      Aschenfells Rudel hat das Lager überrannt. …
+---
+```
 
 ## Items
 
@@ -238,6 +259,8 @@ Kernattribute: ["[[Verstand]]", "[[Entschlossenheit]]"]
 ```
 
 Max TP = (level + 1) × (BasisTP + KO), max RP = (level + 1) × (BasisRP + EN / 2, rounded down). Level 1 counts twice. Without a class note, the app uses `hp.max` and `resilience.max` from the character sheet.
+
+A **`## Klassentabelle`** (class table) in the class note, listing the features per level, fills the [[Skill Tree]]. The format is explained there.
 
 ## Checking your setup
 

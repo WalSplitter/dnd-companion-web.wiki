@@ -24,7 +24,16 @@ The **Characters** list shows every character found in the vault. Click one to o
 
 The view switch above the list offers **Cards**, a **Compact list** and the **Party lineup** (front line, middle, back line). **Auto** shows cards for small parties and switches to the list from five characters. Your choice is remembered on this device. The **Compare** tab puts everyone's values side by side, as a chart and as a table.
 
-On the sheet, the **Biography** tab shows portrait, profile, appearance, backstory and personality, if your note has them.
+On the sheet, the tabs are:
+
+| Tab | Shows |
+| --- | --- |
+| **Sheet** | attributes, skills, attacks, conditions, features |
+| **Inventory** | containers, coins and equipment |
+| **Spells** | spells, slots and mana (casters only) |
+| **Journal** | your notes from the table, see [[Journal]] |
+| **Skill tree** | your class from level 1 to 20, see [[Skill Tree]] |
+| **Biography** | portrait, profile, appearance, backstory and personality, if your note has them |
 
 The breadcrumb bar at the top leads back to the character list and the start page. On a sheet it also lets you switch between characters.
 
@@ -39,6 +48,7 @@ From now on, changes are written straight into your notes:
 - hit points / TP, RP, temporary HP
 - spell slots, luck points, exhaustion, conditions
 - coins, inventory and equipment
+- journal entries (see [[Journal]])
 - rests (the **Rest** button shows exactly what each rest restores)
 
 Only the one value you changed is updated in the note. Formatting and comments stay as they are. If a save fails, the change is rolled back and shows up in the error log with a **Retry** button.

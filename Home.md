@@ -9,11 +9,13 @@
 | I want to… | Read |
 | --- | --- |
 | Open my character and play | [[Getting Started]] |
+| Take notes during the session | [[Journal]] |
+| See what my class gets on the next levels | [[Skill Tree]] |
 | Use a vault from GitHub, on any device | [[GitHub Sync]] |
 | Play in Owlbear Rodeo, with live HP and the Clash! tracker | [[Owlbear Rodeo]] |
 | Set up a vault or add characters, items and spells | [[Vault Setup]] |
 | Understand how the Endeavour / Nimble rules show up in the app | [[Endeavour Rules]] |
-| Prepare items and spells as a DM | [[For the DM]] |
+| Prepare items, spells and class tables as a DM | [[For the DM]] |
 | Move notes from the old German sheet format | [[Migrating from the Legacy Format]] |
 | Look up the exact frontmatter the app reads | [[Vault Formats]] |
 | Change the look | [[Themes]] |

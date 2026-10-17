@@ -36,12 +36,13 @@ src/
 ├── rules/        game rules shared by every view: derived stats, exhaustion, HP/RP pools, fate
 ├── store/        zustand stores: vault (load, recent vaults, optimistic edits + rollback) and error
 │                  log; `canEdit` for whether the sheet on screen may be edited
-├── features/     character-list, character-sheet, inventory (slot grid), spells, vault-access
-│                  (open/sync controls, GitHub dialog)
+├── features/     character-list, character-sheet, inventory (slot grid), spells, journal,
+│                  skill-tree (talent board), vault-access (open/sync controls, GitHub dialog)
 ├── owlbear/      Owlbear Rodeo extension: panel, live values in the room, token links, Clash sync
 ├── components/   shared UI building blocks; obsidian/ renders note bodies and wikilink previews
 ├── dice/         dice notation parser and roll button
 ├── i18n/         English / German dictionaries
+├── utils/        small helpers without a home of their own (text folding for search)
 ├── theme/        theme tokens, topic themes and switcher
 ├── routes/       start page, vault layout (breadcrumbs, deep-link restore), character list and sheet,
 │                  game table (Owlbear only)
@@ -50,7 +51,9 @@ src/
 
 Every format goes through the same pipeline: `buildVault()` in `src/vault/parseFrontmatter.ts` parses each file's frontmatter, then hands it to the first adapter whose shape matches. Adapters share the defensive field readers in `src/vault/frontmatterFields.ts` and the pure wikilink string helpers in `src/vault/wikilinkSyntax.ts`. The rest of the app (derived stats, sheet UI, inventory, spells) is format-agnostic.
 
-Edits go through one `VaultWriter` interface (`src/vault/writeback/persist.ts`): a local folder writes files through their handles, a GitHub vault queues the edits and commits them (`src/vault/github/githubSync.ts`).
+Edits go through one `VaultWriter` interface (`src/vault/writeback/persist.ts`): a local folder writes files through their handles, a GitHub vault queues the edits and commits them (`src/vault/github/githubSync.ts`). Besides patching frontmatter, a writer can `create` a note (used for the journal); creating a note that exists keeps it as it is.
+
+Adapters look notes up through `findRawFileByName` and `backlinksTo` (`src/vault/rawFile.ts`), which index the parsed file list once instead of scanning it per lookup. Wikilinks inside running text are handled by `WIKILINKS_RE` / `linksToText` in `wikilinkSyntax.ts`, pipe tables by `parsePipeTables` in `adapters/markdownTable.ts`; class progressions for the skill tree are read in `adapters/classProgression.ts`.
 
 **Adding another format:** add a `detect()` + `normalize()` pair under `src/vault/adapters/` that maps the new shape onto `CharacterFrontmatter` (or its own parallel collection if merging would change behaviour for an already supported vault) and wire it into `buildVault()`. The formats supported today are described in [[Vault Formats]]; the original analysis behind the Endeavour support lives in [`docs/inventory-vault-alignment.md`](https://github.com/WalSplitter/dnd-companion-web/blob/main/docs/inventory-vault-alignment.md).
 

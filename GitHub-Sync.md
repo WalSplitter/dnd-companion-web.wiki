@@ -78,6 +78,8 @@ Edits show up at once and are collected; everything collected goes into **one co
 
 Rapid clicks never turn into a stream of commits, and a value changed back needs no commit at all. If the tab closes first, the unsaved edits stay in the browser and go out on the next visit.
 
+A character's first [[Journal]] entry creates `Tagebuch <Name>.md`. The new note goes out with the same commit (listed as `created Tagebuch <Name>.md`); until then it already shows in this browser, also after a reload. If a teammate created the note meanwhile, theirs is kept and only the journal is added.
+
 The **cloud** next to the lock shows where things stand:
 
 | Cloud shows | Meaning |
