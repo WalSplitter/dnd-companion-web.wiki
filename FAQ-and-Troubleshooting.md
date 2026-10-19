@@ -45,6 +45,12 @@ Drag & drop only works in Chrome/Edge, and it needs a **folder**, not a single f
 ### Loading takes long
 The app reads every Markdown file in the folder. If you picked a folder *above* your vault (e.g. your whole Documents folder), pick the vault folder itself.
 
+### Does the app work offline?
+Yes, after it has been opened once with a connection. A vault from GitHub opens from its last visit, and your edits are committed when you're back online (the cloud in the header shows **Offline** meanwhile). A vault folder works offline anyway. See [[GitHub Sync#offline]].
+
+### A notice says "A new version is available"
+A new version of the app has been downloaded in the background. Click **Reload** to switch to it; unsaved changes are kept. Until then, the old version keeps working.
+
 ### Is my vault uploaded anywhere?
 No. The app is only *delivered* from GitHub Pages. A vault folder is read directly from your disk in the browser and never leaves your device. A vault from GitHub is downloaded from your repository and changes go back to it as commits, straight from the browser. There is no server of ours in between that could receive anything.
 
@@ -68,6 +74,15 @@ It only appears when the character has a backstory (`backstory:` or text in the 
 
 ### My journal entry isn't saved
 Saving needs **Edit mode**, like every other change; without it the **Journal** tab says *Switch on editing to write in the journal*. The entries go into `Tagebuch <Name>.md` next to the character (the tab names the file at the bottom). On a vault from GitHub, they are committed with the next sync. See [[Journal]].
+
+### I can't write in the Campaign Log
+Only the DM writes it, and only with editing switched on. On a vault from GitHub, your account has to be listed under `dm:` in `Kampagnenbuch.md` (while that list is empty, **I am the DM** in the tab adds you). On a vault folder, switch the banner to **DM**. See [[Campaign Log#who-is-the-dm]].
+
+### The DM's new entries don't show up
+The Campaign Log looks for them every minute and whenever you come back to the window; **Check for updates** does it now. On a vault from GitHub, the DM's changes reach the repository about 15 seconds after their last edit. On a shared folder, they only arrive once the folder is synced (e.g. `git pull`).
+
+### How do I roll with advantage on a phone?
+Open the roll log (the d20 at the end of the tab row on the sheet) and pick **Advantage** or **Disadvantage**. It applies to your next d20 roll only.
 
 ### The skill tree is empty or says the class has no level table
 The class note needs a `## Klassentabelle` with a `Stufe` and a `Merkmale` column, and the character's `class` entry has to name that note exactly. See [[Skill Tree#for-the-dm-the-level-table]].

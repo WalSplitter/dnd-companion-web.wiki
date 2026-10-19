@@ -36,13 +36,16 @@ src/
 ├── rules/        game rules shared by every view: derived stats, exhaustion, HP/RP pools, fate
 ├── store/        zustand stores: vault (load, recent vaults, optimistic edits + rollback) and error
 │                  log; `canEdit` for whether the sheet on screen may be edited
-├── features/     character-list, character-sheet, inventory (slot grid), spells, journal,
-│                  skill-tree (talent board), vault-access (open/sync controls, GitHub dialog)
+├── features/     character-list (incl. chronicle), character-sheet, inventory (slot grid), spells,
+│                  journal, campaign (DM campaign log), skill-tree (talent board), vault-access
+│                  (open/sync controls, GitHub dialog)
 ├── owlbear/      Owlbear Rodeo extension: panel, live values in the room, token links, Clash sync
 ├── components/   shared UI building blocks; obsidian/ renders note bodies and wikilink previews
-├── dice/         dice notation parser and roll button
+├── dice/         dice notation parser, roll button and roll log
 ├── i18n/         English / German dictionaries
-├── utils/        small helpers without a home of their own (text folding for search)
+├── utils/        small helpers without a home of their own (text folding for search, localStorage
+│                  access via readStored / writeStored)
+├── pwa/          service worker (offline cache) and update notice
 ├── theme/        theme tokens, topic themes and switcher
 ├── routes/       start page, vault layout (breadcrumbs, deep-link restore), character list and sheet,
 │                  game table (Owlbear only)
@@ -71,6 +74,8 @@ For regular use at the table rather than development, build once and serve the s
 npm run build
 npm run preview    # http://localhost:4173
 ```
+
+The production build registers a service worker (`sw.js`, emitted by a Vite plugin in `vite.config.ts` from `src/pwa/sw.js`) that precaches every file of the build, so the app opens offline. Each build gets a new version hash; open tabs show an update notice instead of reloading. The dev server and Owlbear Rodeo don't register it.
 
 The build does not reload on code changes; rerun the commands after pulling updates. Any static file server works for `dist/` as long as it falls back to `index.html` for unknown paths (the app uses client-side routing), e.g. `npx serve -s dist`. Opening `dist/index.html` directly from disk does not work.
 

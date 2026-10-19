@@ -76,6 +76,8 @@ Edits show up at once and are collected; everything collected goes into **one co
 - 🚪 when you leave the page or switch to another app,
 - ☁️ or when you click the cloud counter in the header.
 
+[[Campaign Log]] edits by the DM go out faster: **15 seconds** after the last change, so the players see them quickly.
+
 Rapid clicks never turn into a stream of commits, and a value changed back needs no commit at all. If the tab closes first, the unsaved edits stay in the browser and go out on the next visit.
 
 A character's first [[Journal]] entry creates `Tagebuch <Name>.md`. The new note goes out with the same commit (listed as `created Tagebuch <Name>.md`); until then it already shows in this browser, also after a reload. If a teammate created the note meanwhile, theirs is kept and only the journal is added.
@@ -89,6 +91,13 @@ The **cloud** next to the lock shows where things stand:
 | ⟳ spinning | saving |
 | red | saving failed; click to retry, the tooltip says why |
 | orange | conflict, see below |
+| **Offline** | no connection; changes stay in this browser and are committed once you're back online |
+
+### Offline
+
+After one visit, the app opens without a connection, and so does a GitHub vault you opened before: its notes and the repository's file list are kept in the browser. Editing stays on (the app remembers that your token may push), changes are collected as usual, and the cloud shows **Offline** until the connection is back; then they are committed. What others changed meanwhile shows up on the next load online.
+
+When a new version of the app is out, a small notice offers **Reload**. Nothing reloads by itself, and unsaved changes are kept.
 
 ### When teammates edit too
 
@@ -108,6 +117,14 @@ Dummy Charakter:
 Edited-by: @WalSplitter
 Via: D&D Companion <https://github.com/WalSplitter/dnd-companion-web>
 ```
+
+## Chronicle
+
+For a vault from GitHub, the character list gets a **Chronicle** tab. It reads the repository's commit history back into play sessions: for every character, what each value was at the start of the session and what it was at the end, and how many changes it took.
+
+- A session ends after **8 quiet hours**, so a game night past midnight stays one session.
+- Commits not made by the app are grouped per author as **Edited by hand**, with a link to GitHub.
+- **Load older sessions** reaches further back.
 
 ## Privacy and security
 

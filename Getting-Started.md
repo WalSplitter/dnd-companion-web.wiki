@@ -22,7 +22,9 @@ To save changes to a vault **folder**, use **Chrome, Edge or Opera**; Firefox an
 
 The **Characters** list shows every character found in the vault. Click one to open the sheet.
 
-The view switch above the list offers **Cards**, a **Compact list** and the **Party lineup** (front line, middle, back line). **Auto** shows cards for small parties and switches to the list from five characters. Your choice is remembered on this device. The **Compare** tab puts everyone's values side by side, as a chart and as a table.
+Next to **Party**, the list page has these tabs: **Campaign Log**, the DM's journal for everyone (see [[Campaign Log]]); **Compare**, everyone's values side by side, as a chart and as a table; and, for a vault from GitHub, **Chronicle**, what changed on the sheets session by session (see [[GitHub Sync#chronicle]]).
+
+The view switch above the list offers **Cards**, a **Compact list** and the **Party lineup** (front line, middle, back line). **Auto** shows cards for small parties and switches to the list from five characters. Your choice is remembered on this device.
 
 On the sheet, the tabs are:
 
@@ -60,6 +62,7 @@ Only the one value you changed is updated in the note. Formatting and comments s
 - **Roll dice:** click any attack, damage or check value.
   - d20 rolls: **Shift** = advantage, **Alt** = disadvantage
   - damage rolls: **Shift** = critical hit
+- **Roll log:** the d20 at the end of the tab row opens the last 30 rolls (they are gone after a reload). Its **Normal / Advantage / Disadvantage** switch sets the mode for your **next d20 roll only**, handy on phones and tablets without Shift and Alt. A class's own advantage and a disadvantage cancel out; Shift / Alt still win and leave the switch as it is.
 - **Look things up:** hover or click an item, spell or feature to see its note, just like in Obsidian.
 - **Inventory:** drag items between containers, search the vault for gear, use up charges on consumables, and equip armour, weapons and accessories on the character screen. More in [[Endeavour Rules#equipment]].
 

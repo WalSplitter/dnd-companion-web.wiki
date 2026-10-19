@@ -72,6 +72,29 @@ The **Journal** tab reads and writes a `journal:` list (oldest first). It lives 
 
 A bare string in the list is read as a plain note. The whole list is rewritten when an entry changes; `false` flags are left out.
 
+### Campaign log
+
+The [[Campaign Log]] is one note for the whole vault: the first note with `type: campaign-journal`, else one named `Kampagnenbuch.md`. Without one, the app creates it with the first entry, one folder above the folder holding the character folders (`Kampagne/Gruppe/<Name>/` → `Kampagne/Kampagnenbuch.md`), or in the vault root.
+
+```yaml
+---
+type: campaign-journal
+title: Die Schatten über Dornfurt   # optional, shown in the banner
+dm:
+  - LorenJaffrey                    # GitHub logins; a leading @ is allowed
+journal:
+  - session: 7
+    date: '2026-10-02'
+    kind: quest
+    title: Zum Steinkreis
+    for: ["[[Aldric von Hohenwacht]]"]
+    text: |-
+      …
+---
+```
+
+`journal:` uses the keys of the character [journal](#journal), plus `for:`: the characters (links or names) an entry is meant for. Without `for:`, it's for the whole party. `dm:` only matters for vaults from GitHub; while it's empty, the first account with push access can claim it in the app.
+
 ### Class progression
 
 The **Skill tree** tab reads the class note's first table with a `Stufe` / `Level` column and a `Merkmale` / `Features` column (any table in the body; the app's own notes keep it under `## Klassentabelle`):

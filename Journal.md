@@ -35,6 +35,10 @@ After saving, the text field is empty again and keeps the focus, so the next not
 
 Hover an entry (or tap it on a touch screen) for its actions: **Mark as done** (quests), **Pin to the top**, **Edit** and **Delete**. Deleting asks once more.
 
+## Entries from the DM
+
+If the DM keeps a [[Campaign Log]], its entries for your character show up in the timeline too, marked with the DM's seal, and its open quests join your quest tracker. They are read-only here. The **Campaign Log** chip in the filter row hides or shows them.
+
 ## Where it's saved
 
 The journal is its own note next to the character, **`Tagebuch <Name>.md`** (German for journal), linked back with `Charakter:` just like the inventory note. Your character sheet stays untouched however long the journal grows.
@@ -48,4 +52,4 @@ The exact format is in [[Vault Formats#journal]]. You can also edit the list in 
 
 ---
 
-Next: [[Skill Tree]] · Back to [[Home]]
+Next: [[Campaign Log]] · Back to [[Home]]

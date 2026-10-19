@@ -13,7 +13,7 @@ The **Tree** view is a talent board with one row per level, level 1 at the top:
 
 Above the board, **Progress** shows the level, how many features are unlocked, what the next level brings and the current values (with the next value next to them).
 
-The details panel shows the feature's description and when it's used (action, reaction, passive), whether it's unlocked, all its ranks and, for features that offer choices, the list of options. **Open note** opens the feature's note.
+Clicking a tile opens its details right next to it (on phones, as a sheet from the bottom). The panel follows the tile as you scroll; **Escape** or a click elsewhere closes it. It shows the feature's description and when it's used (action, reaction, passive), whether it's unlocked, all its ranks and, for features that offer choices, the list of options. **Open note** opens the feature's note.
 
 Search finds features by name or description and dims everything else. On phones the **List** view shows the same progression level by level; it's the default there.
 

@@ -5,6 +5,7 @@
 **For players**
 - [[Getting Started]]
 - [[Journal]]
+- [[Campaign Log]]
 - [[Skill Tree]]
 - [[GitHub Sync]]
 - [[Owlbear Rodeo]]
@@ -15,6 +16,7 @@
 
 **For the DM**
 - [[For the DM]]
+- [[Campaign Log]]
 - [[Migrating from the Legacy Format]]
 
 **Reference**

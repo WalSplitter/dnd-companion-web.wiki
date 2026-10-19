@@ -10,6 +10,7 @@
 | --- | --- |
 | Open my character and play | [[Getting Started]] |
 | Take notes during the session | [[Journal]] |
+| Keep the party's quests, people and places as the DM | [[Campaign Log]] |
 | See what my class gets on the next levels | [[Skill Tree]] |
 | Use a vault from GitHub, on any device | [[GitHub Sync]] |
 | Play in Owlbear Rodeo, with live HP and the Clash! tracker | [[Owlbear Rodeo]] |
@@ -27,6 +28,7 @@
 - **No server in between.** The app is only *served* from GitHub Pages. A vault folder is read from your own disk; a GitHub vault is loaded from your repository and saved back as commits, straight from the browser.
 - **Read-only until you say so.** Nothing is written to your notes until you switch on **Edit**. Changes go into the exact YAML key they came from, and your formatting and comments are kept.
 - **Browser support:** a vault **folder** can be saved to in Chrome, Edge and Opera; Firefox and Safari open it read-only. Brave needs `brave://flags/#file-system-access-api` enabled. A vault from **GitHub** works fully in every browser.
+- **Works offline:** once opened, the app starts without a connection, and a GitHub vault opens from its last visit. Edits wait and are committed when you are back online.
 - **Try it without a vault:** click **Explore the sample vault** on the start page.
 
 Bugs and feature ideas go to [Issues](https://github.com/WalSplitter/dnd-companion-web/issues).

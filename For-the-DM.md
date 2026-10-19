@@ -1,5 +1,7 @@
 This page is for whoever maintains the shared vault: items, spells, classes and rules. Everything you put in the vault correctly shows up for every player automatically: in the inventory search, as hover previews and in the calculations.
 
+> 📜 To keep quests, people and places for the whole party, use the [[Campaign Log]]: you write it in the app, and every player sees it in their journal.
+
 > 💡 The app only reads **frontmatter** (the YAML between the `---` lines). The note body is yours: infoboxes, Dataview, images, whatever you like for Obsidian. For spells and features, the body becomes the description in the app.
 
 ## Items
