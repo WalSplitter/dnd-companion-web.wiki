@@ -6,6 +6,8 @@ Go to **<https://walsplitter.github.io/dnd-companion-web/>**.
 
 To save changes to a vault **folder**, use **Chrome, Edge or Opera**; Firefox and Safari open folders read-only (see [[FAQ and Troubleshooting]]). A vault on **GitHub** can be edited in any browser, phones included.
 
+> 🐺 New here? On your first visit **Splitter**, the app's mentor, offers to guide you with short tours. See [[Quest Log]].
+
 > 💡 Just want to look around? Click **Start the adventure** under *Explore the sample vault*. It opens a small example vault with a party of six. Every control can be tried, but nothing is saved: a reload or **Reset** next to the *Demo* badge restores it.
 
 ## 2. Open your vault
@@ -63,6 +65,7 @@ Only the one value you changed is updated in the note. Formatting and comments s
   - d20 rolls: **Shift** = advantage, **Alt** = disadvantage
   - damage rolls: **Shift** = critical hit
 - **Roll log:** the d20 at the end of the tab row opens the last 30 rolls (they are gone after a reload). Its **Normal / Advantage / Disadvantage** switch sets the mode for your **next d20 roll only**, handy on phones and tablets without Shift and Alt. A class's own advantage and a disadvantage cancel out; Shift / Alt still win and leave the switch as it is.
+- **See how a value adds up:** hover a skill, saving throw, spell DC or, in Endeavour, the TP / RP maximum, and the tooltip shows its formula, for example `DEX +2 + proficiency +2 = +4`.
 - **Look things up:** hover or click an item, spell or feature to see its note, just like in Obsidian.
 - **Inventory:** drag items between containers, search the vault for gear, use up charges on consumables, and equip armour, weapons and accessories on the character screen. More in [[Endeavour Rules#equipment]].
 

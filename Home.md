@@ -9,6 +9,7 @@
 | I want to… | Read |
 | --- | --- |
 | Open my character and play | [[Getting Started]] |
+| Be guided through the app step by step | [[Quest Log]] |
 | Take notes during the session | [[Journal]] |
 | Keep the party's quests, people and places as the DM | [[Campaign Log]] |
 | See what my class gets on the next levels | [[Skill Tree]] |

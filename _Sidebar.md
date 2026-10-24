@@ -4,6 +4,7 @@
 
 **For players**
 - [[Getting Started]]
+- [[Quest Log]]
 - [[Journal]]
 - [[Campaign Log]]
 - [[Skill Tree]]

@@ -114,10 +114,16 @@ The warning says which of the two it is. If an item is bigger than the rules say
 Only armour, shields, weapons and wearables can be equipped. A helmet, cloak, gloves, belt, boots, a necklace or a ring needs a `Trageplatz:` field (or a matching tag or magic `Art:`) so the app knows its slot (see [[For the DM#helmets-cloaks-gloves-belts-boots-necklaces-and-rings]]). Equipping also needs **Edit mode** on, and swapping fails if the old item has no room in your inventory.
 
 ### TP / RP maximum looks wrong
-With a class note that has `BasisTP` / `BasisRP`, the app calculates the maximums itself and ignores `hp.max` / `resilience.max`. Check the class note, the level and the KO / EN values. See [[Endeavour Rules#tp-and-rp]].
+With a class note that has `BasisTP` / `BasisRP`, the app calculates the maximums itself and ignores `hp.max` / `resilience.max`. Hover the maximum: its tooltip shows the calculation per class. Check the class note, the level and the KO / EN values. See [[Endeavour Rules#tp-and-rp]].
 
 ### Armour class, initiative or spell DC look wrong
 Endeavour characters don't use `armor_class`, `abilities` or `proficiency_bonus` from the sheet. The armour class comes from the `RK` of the armour linked with `armor:` (0 without armour), initiative from IN and BW, and the spell DC from the spellcasting attribute without a proficiency bonus. Check those values. See [[Endeavour Rules#armour-class]].
+
+### A skill or saving throw has an unexpected bonus
+Hover it: the tooltip lists every part of the bonus (attribute, skill value or proficiency, expertise, exhaustion), so you can see which one is off in the note.
+
+### How do I get rid of Splitter, or bring Splitter back?
+The scroll at the top right opens the menu; **Mentor & quest log** switches the mentor off or on. **Reset progress** starts the journey over. See [[Quest Log]].
 
 ### A feature is listed under the wrong heading
 Actions, reactions and passive features are sorted by the `Einsatz` (usage) field of the feature note. Without it, a feature counts as passive. See [[Endeavour Rules#features]].
