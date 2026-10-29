@@ -2,7 +2,7 @@ How to build, run and extend the app. Bugs and feature ideas go to [Issues](http
 
 ## Setup
 
-Requires [Node.js](https://nodejs.org) 20+.
+Requires [Node.js](https://nodejs.org) 22.12+.
 
 ```bash
 git clone https://github.com/WalSplitter/dnd-companion-web.git
@@ -20,9 +20,11 @@ npm run dev -- --host    # also reachable from a phone in the same network
 | `npm run test` / `test:watch` | run the tests (Vitest), once or on every change |
 | `npm run lint` | lint (oxlint) |
 
-**Tech stack:** React 19, TypeScript, Vite, Tailwind CSS 4, React Router, zustand, js-yaml, Vitest, oxlint.
+**Tech stack:** React 19, TypeScript 7, Vite 8, Tailwind CSS 4, React Router, zustand, js-yaml, Vitest, oxlint.
 
-Every push to `main` redeploys the app to GitHub Pages ([`deploy.yml`](https://github.com/WalSplitter/dnd-companion-web/blob/main/.github/workflows/deploy.yml)).
+**CI and deployment:** every push to `develop` and every pull request runs lint, tests and a build ([`ci.yml`](https://github.com/WalSplitter/dnd-companion-web/blob/main/.github/workflows/ci.yml)). Every push to `main` runs them again and redeploys the app to GitHub Pages ([`deploy.yml`](https://github.com/WalSplitter/dnd-companion-web/blob/main/.github/workflows/deploy.yml)). Dependabot opens weekly update pull requests against `develop`: minor and patch updates grouped, each major update on its own.
+
+**Adding a dependency:** check its license first (`npm view <package> license`). MIT, ISC, BSD, Apache-2.0 and, for fonts, the SIL Open Font License are fine; copyleft licenses (GPL, LGPL, AGPL, MPL) need a decision first. After `npm run build`, the package must show up in `dist/third-party-licenses.txt` (see [Licenses and security](#licenses-and-security)).
 
 ## Architecture
 
@@ -43,6 +45,7 @@ src/
 ├── components/   shared UI building blocks; obsidian/ renders note bodies and wikilink previews
 ├── dice/         dice notation parser, roll button and roll log
 ├── i18n/         English / German dictionaries
+├── layout/       app frame widths for very wide screens (`useShellWidth`, `WIDE_QUERY`)
 ├── utils/        small helpers without a home of their own (text folding for search, localStorage
 │                  access via readStored / writeStored)
 ├── pwa/          service worker (offline cache) and update notice
@@ -57,6 +60,8 @@ Every format goes through the same pipeline: `buildVault()` in `src/vault/parseF
 Edits go through one `VaultWriter` interface (`src/vault/writeback/persist.ts`): a local folder writes files through their handles, a GitHub vault queues the edits and commits them (`src/vault/github/githubSync.ts`). Besides patching frontmatter, a writer can `create` a note (used for the journal); creating a note that exists keeps it as it is.
 
 Adapters look notes up through `findRawFileByName` and `backlinksTo` (`src/vault/rawFile.ts`), which index the parsed file list once instead of scanning it per lookup. Wikilinks inside running text are handled by `WIKILINKS_RE` / `linksToText` in `wikilinkSyntax.ts`, pipe tables by `parsePipeTables` in `adapters/markdownTable.ts`; class progressions for the skill tree are read in `adapters/classProgression.ts`.
+
+**Very wide screens:** below 1900px the app looks the same on every screen. From 1900px (the `wide` variant in `index.css`, `WIDE_QUERY` in `src/layout/shell.ts`) pages may widen the app's frame with `useShellWidth` (widths in `src/styles/panorama.css`) and lay their cards out side by side: the sheet's tabs, the party page, the start page's banners. From 3360px the `ultra` variant adds a little more. A layout that differs by more than a few classes keeps one component tree with keyed columns, so crossing the breakpoint doesn't reset state such as a typed search.
 
 **Adding another format:** add a `detect()` + `normalize()` pair under `src/vault/adapters/` that maps the new shape onto `CharacterFrontmatter` (or its own parallel collection if merging would change behaviour for an already supported vault) and wire it into `buildVault()`. The formats supported today are described in [[Vault Formats]]; the original analysis behind the Endeavour support lives in [`docs/inventory-vault-alignment.md`](https://github.com/WalSplitter/dnd-companion-web/blob/main/docs/inventory-vault-alignment.md).
 
@@ -78,6 +83,12 @@ npm run preview    # http://localhost:4173
 The production build registers a service worker (`sw.js`, emitted by a Vite plugin in `vite.config.ts` from `src/pwa/sw.js`) that precaches every file of the build, so the app opens offline. Each build gets a new version hash; open tabs show an update notice instead of reloading. The dev server and Owlbear Rodeo don't register it.
 
 The build does not reload on code changes; rerun the commands after pulling updates. Any static file server works for `dist/` as long as it falls back to `index.html` for unknown paths (the app uses client-side routing), e.g. `npx serve -s dist`. Opening `dist/index.html` directly from disk does not work.
+
+## Licenses and security
+
+The minified bundle drops all license comments, so the build writes them out separately: `third-party-licenses.json` (for the **Licenses** dialog in the footer) and `third-party-licenses.txt`, both next to `index.html`. Vite's `build.license` collects the packages imported from JavaScript; the `thirdPartyLicenses` plugin in `vite.config.ts` adds those that stylesheets under `src/` pull in with `@import` (Tailwind and the fonts). The dev server serves both files too, listing every runtime dependency.
+
+The built `index.html` carries a Content-Security-Policy as a `<meta>` tag (`contentSecurityPolicy` in `vite.config.ts`; GitHub Pages can't send headers). Scripts may come only from the app itself, network requests only from the app and the GitHub API, images from anywhere (portraits are often external links). A new external service the app talks to must be added to `connect-src` there. The dev server runs without it, since it injects inline scripts.
 
 ---
 

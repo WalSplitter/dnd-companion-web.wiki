@@ -131,6 +131,17 @@ Actions, reactions and passive features are sorted by the `Einsatz` (usage) fiel
 ### The "Ruleset" badge shows the wrong ruleset
 The badge is only a best guess based on your notes. It doesn't change how the sheet works.
 
+## Screen and browser
+
+### Which browsers does the app need?
+Current Chrome, Edge, Firefox or Safari: Chrome and Edge 111 or newer, Firefox 128 or newer, Safari 16.4 or newer (on iPhone and iPad too). Older browsers miss CSS features the app is built on and show it broken. Saving to a vault folder additionally needs Chrome, Edge or Opera; see [[Home#quick-facts]].
+
+### I have an ultra-wide monitor, can the app use the room?
+Yes, from a window width of 1900 pixels. The sheet's tabs lay their cards out side by side instead of stacking them: the character sheet in four or five columns, the inventory in three, spell grades and journal sessions in columns, the biography in up to four. Most tabs then fit one screen without scrolling. The party page shows as many cards per row as fit (the whole party in one row on a very wide screen), and the start page hangs its feature banners beside the cards. Below 1900 pixels nothing changes, so a laptop, tablet or phone shows the familiar layout.
+
+### Where are the licenses of the software the app uses?
+Click **Licenses** at the bottom of any page. The app is free software under the MIT license and bundles a few open-source packages and fonts; the dialog lists each with its license text.
+
 ## Still stuck?
 
 Open an [issue](https://github.com/WalSplitter/dnd-companion-web/issues) and describe what you did, what you expected and what happened. The **Copy error report** button in the error log helps, but check it for private notes first.

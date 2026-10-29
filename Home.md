@@ -28,7 +28,8 @@
 
 - **No server in between.** The app is only *served* from GitHub Pages. A vault folder is read from your own disk; a GitHub vault is loaded from your repository and saved back as commits, straight from the browser.
 - **Read-only until you say so.** Nothing is written to your notes until you switch on **Edit**. Changes go into the exact YAML key they came from, and your formatting and comments are kept.
-- **Browser support:** a vault **folder** can be saved to in Chrome, Edge and Opera; Firefox and Safari open it read-only. Brave needs `brave://flags/#file-system-access-api` enabled. A vault from **GitHub** works fully in every browser.
+- **Browser support:** current Chrome, Edge, Firefox and Safari (Chrome/Edge 111+, Firefox 128+, Safari 16.4+). A vault **folder** can be saved to in Chrome, Edge and Opera; Firefox and Safari open it read-only. Brave needs `brave://flags/#file-system-access-api` enabled. A vault from **GitHub** works fully in every browser.
+- **Any screen:** from phone to ultra-wide monitor. On very wide screens the sheet lays its cards side by side, so most tabs fit one screen.
 - **Works offline:** once opened, the app starts without a connection, and a GitHub vault opens from its last visit. Edits wait and are committed when you are back online.
 - **Try it without a vault:** click **Explore the sample vault** on the start page.
 
