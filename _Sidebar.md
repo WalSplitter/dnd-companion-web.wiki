@@ -8,6 +8,7 @@
 - [[Journal]]
 - [[Campaign Log]]
 - [[Skill Tree]]
+- [[Living Portrait]]
 - [[GitHub Sync]]
 - [[Owlbear Rodeo]]
 - [[Vault Setup]]

@@ -72,6 +72,12 @@ The lineup places characters by their main class. Set `formation: front`, `middl
 ### The Biography tab is missing
 It only appears when the character has a backstory (`backstory:` or text in the note body) or any of `personality`, `ideals`, `bonds`, `flaws` or `appearance`. See [[Vault Setup#characters]].
 
+### The living portrait finds no character in my picture
+The cut-out model needs one clear main subject. Drag the frame tightly around the character, around one panel in a collage, and paint missing parts back with the brush. See [[Living Portrait#making-the-cut-out]].
+
+### What does the living portrait store, and how do I remove it?
+The AI model (about 100 MB, downloaded once from Hugging Face) and a small mask per cut-out picture, both in this browser. **Delete model** in the cut-out dialog removes the model, **Remove cut-out** a mask; clearing the site data removes everything. Your picture is never uploaded. See [[Living Portrait#storage-and-privacy]].
+
 ### My journal entry isn't saved
 Saving needs **Edit mode**, like every other change; without it the **Journal** tab says *Switch on editing to write in the journal*. The entries go into `Tagebuch <Name>.md` next to the character (the tab names the file at the bottom). On a vault from GitHub, they are committed with the next sync. See [[Journal]].
 
@@ -140,7 +146,7 @@ Current Chrome, Edge, Firefox or Safari: Chrome and Edge 111 or newer, Firefox 1
 Yes, from a window width of 1900 pixels. The sheet's tabs lay their cards out side by side instead of stacking them: the character sheet in four or five columns, the inventory in three, spell grades and journal sessions in columns, the biography in up to four. Most tabs then fit one screen without scrolling. The party page shows as many cards per row as fit (the whole party in one row on a very wide screen), and the start page hangs its feature banners beside the cards. Below 1900 pixels nothing changes, so a laptop, tablet or phone shows the familiar layout.
 
 ### Where are the licenses of the software the app uses?
-Click **Licenses** at the bottom of any page. The app is free software under the MIT license and bundles a few open-source packages and fonts; the dialog lists each with its license text.
+Click **Licenses** at the bottom of any page. The app is free software under the MIT license and bundles a few open-source packages and fonts; the dialog lists each with its license text. ONNX Runtime, which runs the living portrait's cut-out, lists the libraries compiled into it as well (among them Eigen, under the Mozilla Public License 2.0), and the AI model the cut-out downloads is listed too.
 
 ## Still stuck?
 

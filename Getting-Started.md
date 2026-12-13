@@ -37,7 +37,7 @@ On the sheet, the tabs are:
 | **Spells** | spells, slots and mana (casters only) |
 | **Journal** | your notes from the table, see [[Journal]] |
 | **Skill tree** | your class from level 1 to 20, see [[Skill Tree]] |
-| **Biography** | portrait, profile, appearance, backstory and personality, if your note has them |
+| **Biography** | the living portrait (see [[Living Portrait]]), profile, appearance, backstory and personality, if your note has them |
 
 The breadcrumb bar at the top leads back to the character list and the start page. On a sheet it also lets you switch between characters.
 

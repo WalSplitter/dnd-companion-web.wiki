@@ -13,6 +13,7 @@
 | Take notes during the session | [[Journal]] |
 | Keep the party's quests, people and places as the DM | [[Campaign Log]] |
 | See what my class gets on the next levels | [[Skill Tree]] |
+| Bring my character's portrait to life | [[Living Portrait]] |
 | Use a vault from GitHub, on any device | [[GitHub Sync]] |
 | Play in Owlbear Rodeo, with live HP and the Clash! tracker | [[Owlbear Rodeo]] |
 | Set up a vault or add characters, items and spells | [[Vault Setup]] |

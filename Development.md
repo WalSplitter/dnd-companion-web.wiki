@@ -24,7 +24,7 @@ npm run dev -- --host    # also reachable from a phone in the same network
 
 **CI and deployment:** every push to `develop` and every pull request runs lint, tests and a build ([`ci.yml`](https://github.com/WalSplitter/dnd-companion-web/blob/main/.github/workflows/ci.yml)). Every push to `main` runs them again and redeploys the app to GitHub Pages ([`deploy.yml`](https://github.com/WalSplitter/dnd-companion-web/blob/main/.github/workflows/deploy.yml)). Dependabot opens weekly update pull requests against `develop`: minor and patch updates grouped, each major update on its own.
 
-**Adding a dependency:** check its license first (`npm view <package> license`). MIT, ISC, BSD, Apache-2.0 and, for fonts, the SIL Open Font License are fine; copyleft licenses (GPL, LGPL, AGPL, MPL) need a decision first. After `npm run build`, the package must show up in `dist/third-party-licenses.txt` (see [Licenses and security](#licenses-and-security)).
+**Adding a dependency:** check its license first (`npm view <package> license`). MIT, ISC, BSD, Apache-2.0 and, for fonts, the SIL Open Font License are fine; copyleft licenses (GPL, LGPL, AGPL, MPL) need a decision first. That includes libraries compiled into a package's WebAssembly: ONNX Runtime's contains Eigen (MPL-2.0), which was accepted with its notices. After `npm run build`, the package must show up in `dist/third-party-licenses.txt` (see [Licenses and security](#licenses-and-security)).
 
 ## Architecture
 
@@ -40,7 +40,8 @@ src/
 │                  log; `canEdit` for whether the sheet on screen may be edited
 ├── features/     character-list (incl. chronicle), character-sheet, inventory (slot grid), spells,
 │                  journal, campaign (DM campaign log), skill-tree (talent board), vault-access
-│                  (open/sync controls, GitHub dialog)
+│                  (open/sync controls, GitHub dialog), token-generator, living-portrait (scenes,
+│                  effects, cut-out worker with ONNX Runtime)
 ├── owlbear/      Owlbear Rodeo extension: panel, live values in the room, token links, Clash sync
 ├── components/   shared UI building blocks; obsidian/ renders note bodies and wikilink previews
 ├── dice/         dice notation parser, roll button and roll log
@@ -80,7 +81,7 @@ npm run build
 npm run preview    # http://localhost:4173
 ```
 
-The production build registers a service worker (`sw.js`, emitted by a Vite plugin in `vite.config.ts` from `src/pwa/sw.js`) that precaches every file of the build, so the app opens offline. Each build gets a new version hash; open tabs show an update notice instead of reloading. The dev server and Owlbear Rodeo don't register it.
+The production build registers a service worker (`sw.js`, emitted by a Vite plugin in `vite.config.ts` from `src/pwa/sw.js`) that precaches every file of the build, so the app opens offline. The exception is the living portrait's cut-out worker and ONNX Runtime's WebAssembly (about 29 MB): they load only when someone makes a cut-out. Each build gets a new version hash; open tabs show an update notice instead of reloading. The dev server and Owlbear Rodeo don't register it.
 
 The build does not reload on code changes; rerun the commands after pulling updates. Any static file server works for `dist/` as long as it falls back to `index.html` for unknown paths (the app uses client-side routing), e.g. `npx serve -s dist`. Opening `dist/index.html` directly from disk does not work.
 
@@ -88,7 +89,9 @@ The build does not reload on code changes; rerun the commands after pulling upda
 
 The minified bundle drops all license comments, so the build writes them out separately: `third-party-licenses.json` (for the **Licenses** dialog in the footer) and `third-party-licenses.txt`, both next to `index.html`. Vite's `build.license` collects the packages imported from JavaScript; the `thirdPartyLicenses` plugin in `vite.config.ts` adds those that stylesheets under `src/` pull in with `@import` (Tailwind and the fonts). The dev server serves both files too, listing every runtime dependency.
 
-The built `index.html` carries a Content-Security-Policy as a `<meta>` tag (`contentSecurityPolicy` in `vite.config.ts`; GitHub Pages can't send headers). Scripts may come only from the app itself, network requests only from the app and the GitHub API, images from anywhere (portraits are often external links). A new external service the app talks to must be added to `connect-src` there. The dev server runs without it, since it injects inline scripts.
+Vite's collection doesn't see what a **web worker** bundles, and some packages ship no LICENSE file. Those texts live in [`licenses/`](https://github.com/WalSplitter/dnd-companion-web/tree/main/licenses) and are added by the same plugin (`extraLicenses`): ONNX Runtime Web with its ThirdPartyNotices (the libraries compiled into its WebAssembly), and the BiRefNet model the cut-out downloads. When updating `onnxruntime-web`, update those files from the ONNX Runtime repository at the new version's tag.
+
+The built `index.html` carries a Content-Security-Policy as a `<meta>` tag (`contentSecurityPolicy` in `vite.config.ts`; GitHub Pages can't send headers). Scripts may come only from the app itself (plus `'wasm-unsafe-eval'`, so ONNX Runtime can compile its WebAssembly), network requests only from the app, the GitHub API and Hugging Face (`huggingface.co`, `*.hf.co`, where the cut-out model is downloaded), images from anywhere (portraits are often external links). A new external service the app talks to must be added to `connect-src` there. The dev server runs without it, since it injects inline scripts.
 
 ---
 
