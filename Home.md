@@ -15,7 +15,7 @@
 | See what my class gets on the next levels | [[Skill Tree]] |
 | Bring my character's portrait to life | [[Living Portrait]] |
 | Use a vault from GitHub, on any device | [[GitHub Sync]] |
-| Play in Owlbear Rodeo, with live HP and the Clash! tracker | [[Owlbear Rodeo]] |
+| Play in Owlbear Rodeo, with live HP, the Clash! tracker, tokens from the portrait and the party's room link | [[Owlbear Rodeo]] |
 | Set up a vault or add characters, items and spells | [[Vault Setup]] |
 | Understand how the Endeavour / Nimble rules show up in the app | [[Endeavour Rules]] |
 | Prepare items, spells and class tables as a DM | [[For the DM]] |

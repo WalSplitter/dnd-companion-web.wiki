@@ -19,6 +19,29 @@ The companion runs as an extension inside [Owlbear Rodeo](https://www.owlbear.ro
 
 Inside Owlbear, vaults open **from GitHub** ([[GitHub Sync]]) or the sample. Browsers don't let embedded pages open folders on your device. Owlbear keeps its own storage, so enter your GitHub access token there once, even if you already use the app elsewhere.
 
+## The party's room link
+
+Pin the party's Owlbear room to the party overview (the character list), so nobody has to dig through the chat for the link:
+
+1. In the overview's header, click **Link Owlbear room**.
+2. Paste the room's link from Owlbear's address bar (it starts with `https://`) and click **Save**.
+3. From then on, **Owlbear room** opens the room in a new tab, for everyone who opens the vault.
+
+The pencil (**Edit Owlbear link**) changes it; saving it empty removes it. Anyone in the party who may edit the vault can set it. It's stored as `owlbear:` in the campaign note (`Kampagnenbuch.md`, see [[Campaign Log]]) and committed with the vault like any other change. Without a campaign note, the link can't be added yet: the note is created with the first log entry.
+
+## Tokens for your characters
+
+The **token workshop** turns a character's portrait into a round token, ready to drop into the room.
+
+1. Open the character's **Biography** tab and click **Create token** under the portrait.
+2. **Picture:** the portrait is used. **Upload picture…** takes another one instead. Drag the picture to move it, scroll (or use the **Zoom** slider) to zoom; **Reset** centres it again. Without a picture, the token shows the first letter of the name.
+3. **Frame:** **Class frames** has one frame per class (★ marks the one for this character's class, e.g. *Oath* for paladins, *Pact eye* for warlocks); **General** has frames for everyone (Gilded, Runes, Iron, Dragon scales, Frost, Eldritch, …).
+4. **Colour:** the class colour, a preset (Gold, Silver, Crimson, …) or a colour of your own.
+5. **Name banner:** a banner with the name below the token, on or off; the text can be changed.
+6. **Size:** **Standard** (280 px, one grid square), **Sharp** (512 px) or **Large & print** (1024 px). Click **Download PNG**; the background is transparent.
+
+In Owlbear, drag the PNG into the room or upload it under **Assets**, then link the token to the character (see below). Picture position, frame, colour and banner are remembered per character in this browser. The picture never leaves your device.
+
 ## Who does what
 
 | Who | What to do |
