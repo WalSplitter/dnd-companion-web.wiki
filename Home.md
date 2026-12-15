@@ -19,6 +19,7 @@
 | Set up a vault or add characters, items and spells | [[Vault Setup]] |
 | Understand how the Endeavour / Nimble rules show up in the app | [[Endeavour Rules]] |
 | Prepare items, spells and class tables as a DM | [[For the DM]] |
+| Run a fight, balance an encounter or roll in secret as the DM | [[DM Tools]] |
 | Move notes from the old German sheet format | [[Migrating from the Legacy Format]] |
 | Look up the exact frontmatter the app reads | [[Vault Formats]] |
 | Change the look | [[Themes]] |

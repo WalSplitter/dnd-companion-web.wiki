@@ -18,6 +18,7 @@
 
 **For the DM**
 - [[For the DM]]
+- [[DM Tools]]
 - [[Campaign Log]]
 - [[Migrating from the Legacy Format]]
 

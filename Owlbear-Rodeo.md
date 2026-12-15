@@ -27,7 +27,7 @@ Pin the party's Owlbear room to the party overview (the character list), so nobo
 2. Paste the room's link from Owlbear's address bar (it starts with `https://`) and click **Save**.
 3. From then on, **Owlbear room** opens the room in a new tab, for everyone who opens the vault.
 
-The pencil (**Edit Owlbear link**) changes it; saving it empty removes it. Anyone in the party who may edit the vault can set it. It's stored as `owlbear:` in the campaign note (`Kampagnenbuch.md`, see [[Campaign Log]]) and committed with the vault like any other change. Without a campaign note, the link can't be added yet: the note is created with the first log entry.
+The pencil (**Edit Owlbear link**) changes it; saving it empty removes it. Anyone in the party who may edit the vault can set it. It's stored as `owlbear:` in the campaign note (`Kampagnenbuch.md`, see [[Campaign Log]]) and committed with the vault like any other change; if the note doesn't exist yet, saving the link creates it.
 
 ## Tokens for your characters
 
